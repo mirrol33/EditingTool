@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>카페24 쇼핑몰 디자인 편집툴</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="editor-container">
+      <!-- 왼쪽 편집 패널 -->
+      <aside class="edit-panel">
+        <h2>디자인 편집</h2>
+
+        <div class="selected-info">
+          선택된 요소 :
+          <strong id="selectedElement">선택되지 않음</strong>
+        </div>
+
+        <!-- 요소 추가 -->
+        <section class="editor-section element-tools">
+          <h3>요소 추가</h3>
+
+          <button type="button" id="addTextButton">+ 텍스트 추가</button>
+
+          <button type="button" id="addButtonElement">+ 버튼 추가</button>
+
+          <div class="element-actions">
+            <button type="button" id="duplicateElementButton">요소 복제</button>
+
+            <button type="button" id="deleteElementButton">요소 삭제</button>
+          </div>
+        </section>
+
+        <!-- 기본 콘텐츠 편집 -->
+        <section class="editor-section">
+          <h3>콘텐츠 편집</h3>
+
+          <div class="form-group">
+            <label for="titleInput">메인 제목</label>
+            <input
+              type="text"
+              id="titleInput"
+              value="새로운 시즌을 만나보세요"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="descInput">메인 설명</label>
+            <textarea id="descInput">
+일상에 특별함을 더하는 새로운 컬렉션</textarea
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="imageInput">배너 이미지</label>
+            <input type="file" id="imageInput" accept="image/*" />
+            <small>이미지 파일은 최대 5MB까지 가능합니다.</small>
+          </div>
+        </section>
+
+        <!-- 스타일 편집 -->
+        <section class="editor-section property-editor" id="propertyEditor">
+          <h3>스타일 편집</h3>
+
+          <!-- 버튼 편집 -->
+          <div id="buttonEditorGroup" hidden>
+            <!-- 버튼 문구 -->
+            <div class="form-group">
+              <label for="buttonTextInput">버튼 텍스트</label>
+              <input
+                type="text"
+                id="buttonTextInput"
+                placeholder="버튼 문구를 입력하세요"
+                value="SHOP NOW"
+              />
+            </div>
+
+            <!-- 버튼 링크 -->
+            <div class="form-group">
+  <label for="buttonLinkInput">버튼 링크 주소</label>
+  <input
+    type="url"
+    id="buttonLinkInput"
+    placeholder="https://example.com"
+  >
+</div>
+
+<div class="form-group">
+  <label for="buttonLinkTarget">링크 열기 방식</label>
+  <select id="buttonLinkTarget">
+    <option value="_self">현재 창에서 열기</option>
+    <option value="_blank">새 창에서 열기</option>
+  </select>
+</div>
+
+          <div class="form-group">
+            <label for="fontSizeInput">글자 크기</label>
+            <input
+              type="range"
+              id="fontSizeInput"
+              min="12"
+              max="80"
+              value="42"
+            />
+            <span id="fontSizeValue">42px</span>
+          </div>
+
+          <div class="form-group">
+            <label for="fontColorInput">글자 색상</label>
+            <input type="color" id="fontColorInput" value="#ffffff" />
+          </div>
+
+          <div class="form-group">
+            <label for="fontWeightInput">글자 굵기</label>
+            <select id="fontWeightInput">
+              <option value="400">일반</option>
+              <option value="500">중간</option>
+              <option value="700" selected>굵게</option>
+              <option value="900">매우 굵게</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="backgroundColorInput">배경색</label>
+            <input type="color" id="backgroundColorInput" value="#ffffff" />
+          </div>
+
+          <div class="form-group">
+            <label for="backgroundOpacityInput">배경 투명도</label>
+            <input
+              type="range"
+              id="backgroundOpacityInput"
+              min="0"
+              max="100"
+              value="0"
+            />
+            <span id="backgroundOpacityValue">0%</span>
+          </div>
+
+          <button type="button" id="styleResetButton">스타일 초기화</button>
+        </section>
+
+        <button type="button" id="resetButton" class="reset-button">
+          전체 초기화
+        </button>
+      </aside>
+
+      <!-- 오른쪽 미리보기 영역 -->
+      <main class="preview-panel">
+        <header class="preview-header">
+          <h2>쇼핑몰 미리보기</h2>
+
+          <div class="device-buttons">
+            <button type="button" id="pcButton" class="active">PC</button>
+
+            <button type="button" id="mobileButton">MOBILE</button>
+          </div>
+        </header>
+
+        <!-- 쇼핑몰 미리보기 -->
+        <div class="preview-area">
+          <div class="shop-preview" id="shopPreview">
+            <section class="main-banner">
+              <img
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600"
+                alt="메인 배너"
+                id="bannerImage"
+                class="editable-element"
+                data-type="image"
+                tabindex="0"
+              />
+
+              <div class="banner-text">
+                <h2
+                  id="previewTitle"
+                  class="editable-element"
+                  data-type="title"
+                  tabindex="0"
+                >
+                  새로운 시즌을 만나보세요
+                </h2>
+
+                <p
+                  id="previewDesc"
+                  class="editable-element"
+                  data-type="description"
+                  tabindex="0"
+                >
+                  일상에 특별함을 더하는 새로운 컬렉션
+                </p>
+
+                <a
+                  href="#"
+                  id="previewShopButton"
+                  class="editable-element shop-button"
+                  data-type="shopButton"
+                  tabindex="0"
+                >
+                  SHOP NOW
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
