@@ -723,6 +723,11 @@ buttonTextInput.addEventListener("input", () => {
 
 // 헤더 요소
 const logoInput = document.getElementById("logoInput");
+
+const removeLogoButton = document.getElementById(
+  "removeLogoButton"
+);
+
 const logoWidthInput = document.getElementById("logoWidthInput");
 const logoWidthValue = document.getElementById("logoWidthValue");
 const logoTextInput = document.getElementById("logoTextInput");
@@ -801,6 +806,30 @@ logoInput.addEventListener("change", (event) => {
 
   // 이미지가 있으면 텍스트 로고 숨김
   previewLogoText.hidden = true;
+});
+
+// ===================================
+// 로고 이미지 삭제
+// ===================================
+
+removeLogoButton.addEventListener("click", () => {
+
+  // 업로드한 이미지 주소 해제
+  if (uploadedLogoUrl) {
+    URL.revokeObjectURL(uploadedLogoUrl);
+    uploadedLogoUrl = null;
+  }
+
+  // 파일 선택 초기화
+  logoInput.value = "";
+
+  // 미리보기 이미지 제거
+  previewLogoImage.removeAttribute("src");
+  previewLogoImage.hidden = true;
+
+  // 텍스트 로고 다시 표시
+  previewLogoText.hidden = false;
+
 });
 
 

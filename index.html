@@ -33,69 +33,80 @@
         </section>
 
         <!-- 상단 헤더 편집 -->
-<section class="editor-section">
-  <h3>상단 헤더 편집</h3>
+        <section class="editor-section">
+          <h3>상단 헤더 편집</h3>
 
-  <div class="form-group">
-    <label for="logoInput">로고 이미지</label>
-    <input
-      type="file"
-      id="logoInput"
-      accept="image/*"
-    />
-    <small>이미지는 최대 5MB까지 가능합니다.</small>
-  </div>
+          <div class="form-group">
+            <label for="logoInput">로고 이미지</label>
 
-  <div class="form-group">
-    <label for="logoWidthInput">로고 크기</label>
-    <input
-      type="range"
-      id="logoWidthInput"
-      min="60"
-      max="250"
-      value="120"
-    />
-    <span id="logoWidthValue">120px</span>
-  </div>
+            <input
+              type="file"
+              id="logoInput"
+              accept="image/*"
+            />
 
-  <div class="form-group">
-    <label for="logoTextInput">텍스트 로고</label>
-    <input
-      type="text"
-      id="logoTextInput"
-      value="MOA."
-      placeholder="쇼핑몰 로고명"
-    />
-  </div>
+            <small>이미지는 최대 5MB까지 가능합니다.</small>
 
-  <hr />
+            <!-- 로고 이미지 삭제 버튼 -->
+            <button
+              type="button"
+              id="removeLogoButton"
+              class="remove-logo-button"
+            >
+              로고 이미지 삭제
+            </button>
+          </div>
 
-  <h3>카테고리 메뉴 관리</h3>
+          <div class="form-group">
+            <label for="logoWidthInput">로고 크기</label>
+            <input
+              type="range"
+              id="logoWidthInput"
+              min="60"
+              max="250"
+              value="120"
+            />
+            <span id="logoWidthValue">120px</span>
+          </div>
 
-  <div class="form-group">
-    <label for="categoryNameInput">메뉴 이름</label>
-    <input
-      type="text"
-      id="categoryNameInput"
-      placeholder="예: NEW"
-    />
-  </div>
+          <div class="form-group">
+            <label for="logoTextInput">텍스트 로고</label>
+            <input
+              type="text"
+              id="logoTextInput"
+              value="MOA."
+              placeholder="쇼핑몰 로고명"
+            />
+          </div>
 
-  <div class="form-group">
-    <label for="categoryLinkInput">메뉴 링크</label>
-    <input
-      type="text"
-      id="categoryLinkInput"
-      placeholder="예: /product/list.html?cate_no=24"
-    />
-  </div>
+          <hr />
 
-  <button type="button" id="addCategoryButton">
-    + 카테고리 추가
-  </button>
+          <h3>카테고리 메뉴 관리</h3>
 
-  <div id="categoryList" class="category-editor-list"></div>
-</section>
+          <div class="form-group">
+            <label for="categoryNameInput">메뉴 이름</label>
+            <input
+              type="text"
+              id="categoryNameInput"
+              placeholder="예: NEW"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="categoryLinkInput">메뉴 링크</label>
+            <input
+              type="text"
+              id="categoryLinkInput"
+              placeholder="예: /product/list.html?cate_no=24"
+            />
+          </div>
+
+          <button type="button" id="addCategoryButton">
+            + 카테고리 추가
+          </button>
+
+          <div id="categoryList" class="category-editor-list"></div>
+        </section>
 
         <!-- 기본 콘텐츠 편집 -->
         <section class="editor-section">
@@ -112,9 +123,7 @@
 
           <div class="form-group">
             <label for="descInput">메인 설명</label>
-            <textarea id="descInput">
-일상에 특별함을 더하는 새로운 컬렉션</textarea
-            >
+            <textarea id="descInput">일상에 특별함을 더하는 새로운 컬렉션</textarea>
           </div>
 
           <div class="form-group">
@@ -143,21 +152,21 @@
 
             <!-- 버튼 링크 -->
             <div class="form-group">
-  <label for="buttonLinkInput">버튼 링크 주소</label>
-  <input
-    type="url"
-    id="buttonLinkInput"
-    placeholder="https://example.com"
-  >
-</div>
+            <label for="buttonLinkInput">버튼 링크 주소</label>
+            <input
+              type="url"
+              id="buttonLinkInput"
+              placeholder="https://example.com"
+            >
+          </div>
 
-<div class="form-group">
-  <label for="buttonLinkTarget">링크 열기 방식</label>
-  <select id="buttonLinkTarget">
-    <option value="_self">현재 창에서 열기</option>
-    <option value="_blank">새 창에서 열기</option>
-  </select>
-</div>
+          <div class="form-group">
+            <label for="buttonLinkTarget">링크 열기 방식</label>
+            <select id="buttonLinkTarget">
+              <option value="_self">현재 창에서 열기</option>
+              <option value="_blank">새 창에서 열기</option>
+            </select>
+          </div>
 
           <div class="form-group">
             <label for="fontSizeInput">글자 크기</label>
@@ -227,26 +236,26 @@
         <div class="preview-area">
           <div class="shop-preview" id="shopPreview">
             <!-- 쇼핑몰 상단 헤더 -->
-<header class="shop-header" id="shopHeader">
+            <header class="shop-header" id="shopHeader">
 
-  <!-- 왼쪽 로고 -->
-  <a href="#" class="shop-logo" id="shopLogo">
-    <img
-      src=""
-      alt="쇼핑몰 로고"
-      id="previewLogoImage"
-      hidden
-    />
+              <!-- 왼쪽 로고 -->
+              <a href="#" class="shop-logo" id="shopLogo">
+                <img
+                  src=""
+                  alt="쇼핑몰 로고"
+                  id="previewLogoImage"
+                  hidden
+                />
 
-    <span id="previewLogoText">MOA.</span>
-  </a>
+                <span id="previewLogoText">MOA.</span>
+              </a>
 
-  <!-- 오른쪽 카테고리 메뉴 -->
-  <nav class="category-menu" id="previewCategoryMenu"
-    aria-label="쇼핑몰 카테고리">
-  </nav>
+              <!-- 오른쪽 카테고리 메뉴 -->
+              <nav class="category-menu" id="previewCategoryMenu"
+                aria-label="쇼핑몰 카테고리">
+              </nav>
 
-</header>
+            </header>
             <section class="main-banner">
               <img
                 src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600"
