@@ -108,6 +108,106 @@
           <div id="categoryList" class="category-editor-list"></div>
         </section>
 
+        <!-- 상품 진열 영역 편집 -->
+        <section class="editor-section">
+          <h3>상품 진열 영역 편집</h3>
+
+          <div class="form-group">
+            <label for="productSectionTitle">상품 영역 제목</label>
+            <input
+              type="text"
+              id="productSectionTitle"
+              value="BEST PRODUCT"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="productSectionDesc">상품 영역 설명</label>
+            <input
+              type="text"
+              id="productSectionDesc"
+              value="이번 시즌 인기 상품을 만나보세요."
+            />
+          </div>
+
+          <hr />
+
+          <h3>상품 추가</h3>
+
+          <div class="form-group">
+            <label for="productNameInput">상품명</label>
+            <input
+              type="text"
+              id="productNameInput"
+              placeholder="상품명을 입력하세요"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="productPriceInput">상품 가격</label>
+            <input
+              type="text"
+              id="productPriceInput"
+              placeholder="예: 39,000원"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="productImageInput">상품 이미지 주소</label>
+            <input
+              type="url"
+              id="productImageInput"
+              placeholder="https://example.com/product.jpg"
+            />
+          </div>
+
+          <button type="button" id="addProductButton">
+            + 상품 추가
+          </button>
+
+          <div id="productEditorList" class="product-editor-list"></div>
+        </section>
+
+        <!-- 푸터 영역 편집 -->
+        <section class="editor-section">
+          <h3>푸터 영역 편집</h3>
+
+          <div class="form-group">
+            <label for="footerCompanyInput">회사명</label>
+            <input
+              type="text"
+              id="footerCompanyInput"
+              value="MOA COMPANY"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="footerInfoInput">사업자 정보</label>
+            <textarea
+              id="footerInfoInput"
+            >대표자 홍길동 | 사업자등록번호 123-45-67890
+        주소 서울특별시 강남구 테헤란로 00</textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="footerContactInput">고객센터 연락처</label>
+            <input
+              type="text"
+              id="footerContactInput"
+              value="02-1234-5678"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="footerCopyrightInput">저작권 문구</label>
+            <input
+              type="text"
+              id="footerCopyrightInput"
+              value="Copyright © MOA COMPANY. All rights reserved."
+            />
+          </div>
+        </section>
+
         <!-- 기본 콘텐츠 편집 -->
         <section class="editor-section">
           <h3>콘텐츠 편집</h3>
@@ -296,6 +396,44 @@
                 </a>
               </div>
             </section>
+            <!-- 상품 진열 영역 -->
+            <section class="product-section" id="productSection">
+
+              <div class="product-section-header">
+                <h2 id="previewProductTitle">BEST PRODUCT</h2>
+
+                <p id="previewProductDesc">
+                  이번 시즌 인기 상품을 만나보세요.
+                </p>
+              </div>
+
+              <div class="product-grid" id="productGrid">
+              </div>
+
+            </section>
+
+            <!-- 쇼핑몰 푸터 -->
+            <footer class="shop-footer" id="shopFooter">
+
+              <div class="footer-company">
+                <h3 id="previewFooterCompany">MOA COMPANY</h3>
+
+                <p id="previewFooterInfo">
+                  대표자 홍길동 | 사업자등록번호 123-45-67890
+                  주소 서울특별시 강남구 테헤란로 00
+                </p>
+              </div>
+
+              <div class="footer-contact">
+                <strong>고객센터</strong>
+                <p id="previewFooterContact">02-1234-5678</p>
+              </div>
+
+              <div class="footer-copyright" id="previewFooterCopyright">
+                Copyright © MOA COMPANY. All rights reserved.
+              </div>
+
+            </footer>
           </div>
         </div>
       </main>

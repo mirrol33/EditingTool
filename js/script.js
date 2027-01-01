@@ -627,7 +627,6 @@ function applyButtonLink() {
       currentSelected.dataset.link = url.href;
       currentSelected.dataset.linkTarget = target;
     }
-
   } catch {
     // URL 입력 중 완성되지 않은 주소는 적용하지 않음
   }
@@ -665,12 +664,12 @@ resetButton.addEventListener("click", () => {
   imageInput.value = "";
 
   // 버튼 링크 복원
-previewShopButton.setAttribute("href", defaultData.buttonLink);
-previewShopButton.setAttribute("target", "_self");
-previewShopButton.removeAttribute("rel");
+  previewShopButton.setAttribute("href", defaultData.buttonLink);
+  previewShopButton.setAttribute("target", "_self");
+  previewShopButton.removeAttribute("rel");
 
-buttonLinkInput.value = "";
-buttonLinkTarget.value = "_self";
+  buttonLinkInput.value = "";
+  buttonLinkTarget.value = "_self";
 
   // 추가 요소 삭제
   document
@@ -689,7 +688,10 @@ buttonLinkTarget.value = "_self";
   });
 
   // 상단 헤더 초기화
-resetHeader();
+  resetHeader();
+
+  // 상품 및 푸터 초기화
+  resetProductAndFooter();
 
   // 선택 해제
   selectElement(null);
@@ -724,9 +726,7 @@ buttonTextInput.addEventListener("input", () => {
 // 헤더 요소
 const logoInput = document.getElementById("logoInput");
 
-const removeLogoButton = document.getElementById(
-  "removeLogoButton"
-);
+const removeLogoButton = document.getElementById("removeLogoButton");
 
 const logoWidthInput = document.getElementById("logoWidthInput");
 const logoWidthValue = document.getElementById("logoWidthValue");
@@ -740,21 +740,19 @@ const categoryLinkInput = document.getElementById("categoryLinkInput");
 const addCategoryButton = document.getElementById("addCategoryButton");
 
 const categoryList = document.getElementById("categoryList");
-const previewCategoryMenu = document.getElementById(
-  "previewCategoryMenu"
-);
+const previewCategoryMenu = document.getElementById("previewCategoryMenu");
 
 // 기본 카테고리 데이터
 const defaultCategories = [
   { name: "NEW", link: "#" },
   { name: "BEST", link: "#" },
   { name: "SHOP", link: "#" },
-  { name: "ABOUT", link: "#" }
+  { name: "ABOUT", link: "#" },
 ];
 
 // 현재 카테고리 데이터
 let categories = defaultCategories.map((category) => ({
-  ...category
+  ...category,
 }));
 
 // 수정 중인 카테고리 번호
@@ -763,7 +761,6 @@ let editingCategoryIndex = null;
 // 업로드한 로고 이미지 주소
 let uploadedLogoUrl = null;
 
-
 // ===================================
 // 26. 로고 텍스트 변경
 // ===================================
@@ -771,7 +768,6 @@ let uploadedLogoUrl = null;
 logoTextInput.addEventListener("input", () => {
   previewLogoText.textContent = logoTextInput.value;
 });
-
 
 // ===================================
 // 27. 로고 이미지 업로드
@@ -813,7 +809,6 @@ logoInput.addEventListener("change", (event) => {
 // ===================================
 
 removeLogoButton.addEventListener("click", () => {
-
   // 업로드한 이미지 주소 해제
   if (uploadedLogoUrl) {
     URL.revokeObjectURL(uploadedLogoUrl);
@@ -829,9 +824,7 @@ removeLogoButton.addEventListener("click", () => {
 
   // 텍스트 로고 다시 표시
   previewLogoText.hidden = false;
-
 });
-
 
 // ===================================
 // 28. 로고 크기 조절
@@ -844,7 +837,6 @@ logoWidthInput.addEventListener("input", () => {
 
   logoWidthValue.textContent = `${width}px`;
 });
-
 
 // ===================================
 // 29. 카테고리 메뉴 미리보기
@@ -862,7 +854,6 @@ function renderCategoryMenu() {
     previewCategoryMenu.appendChild(link);
   });
 }
-
 
 // ===================================
 // 30. 카테고리 편집 목록 표시
@@ -903,7 +894,6 @@ function renderCategoryList() {
   });
 }
 
-
 // ===================================
 // 31. 카테고리 추가 및 수정
 // ===================================
@@ -935,7 +925,7 @@ addCategoryButton.addEventListener("click", () => {
 
   const newCategory = {
     name,
-    link: link || "#"
+    link: link || "#",
   };
 
   // 수정 모드
@@ -955,7 +945,6 @@ addCategoryButton.addEventListener("click", () => {
   renderCategoryMenu();
   renderCategoryList();
 });
-
 
 // ===================================
 // 32. 카테고리 수정 및 삭제
@@ -995,10 +984,7 @@ categoryList.addEventListener("click", (event) => {
       categoryLinkInput.value = "";
 
       addCategoryButton.textContent = "+ 카테고리 추가";
-    } else if (
-      editingCategoryIndex !== null &&
-      editingCategoryIndex > index
-    ) {
+    } else if (editingCategoryIndex !== null && editingCategoryIndex > index) {
       editingCategoryIndex--;
     }
 
@@ -1006,7 +992,6 @@ categoryList.addEventListener("click", (event) => {
     renderCategoryList();
   }
 });
-
 
 // ===================================
 // 33. 헤더 기본값 초기화
@@ -1037,7 +1022,7 @@ function resetHeader() {
 
   // 카테고리 복원
   categories = defaultCategories.map((category) => ({
-    ...category
+    ...category,
   }));
 
   categoryNameInput.value = "";
@@ -1051,10 +1036,320 @@ function resetHeader() {
   renderCategoryList();
 }
 
-
 // ===================================
 // 34. 헤더 초기 화면 출력
 // ===================================
 
 renderCategoryMenu();
 renderCategoryList();
+
+// ===================================
+// 35. 상품 진열 영역 편집
+// ===================================
+
+// 상품 편집 요소
+const productSectionTitle = document.getElementById("productSectionTitle");
+
+const productSectionDesc = document.getElementById("productSectionDesc");
+
+const productNameInput = document.getElementById("productNameInput");
+
+const productPriceInput = document.getElementById("productPriceInput");
+
+const productImageInput = document.getElementById("productImageInput");
+
+const addProductButton = document.getElementById("addProductButton");
+
+const productEditorList = document.getElementById("productEditorList");
+
+// 상품 미리보기 요소
+const previewProductTitle = document.getElementById("previewProductTitle");
+
+const previewProductDesc = document.getElementById("previewProductDesc");
+
+const productGrid = document.getElementById("productGrid");
+
+// 기본 상품 데이터
+const defaultProducts = [
+  {
+    name: "데일리 셔츠",
+    price: "39,000원",
+    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600",
+  },
+  {
+    name: "베이직 니트",
+    price: "45,000원",
+    image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600",
+  },
+  {
+    name: "캐주얼 가방",
+    price: "59,000원",
+    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600",
+  },
+  {
+    name: "시즌 스커트",
+    price: "42,000원",
+    image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600",
+  },
+];
+
+// 현재 상품 데이터
+let products = defaultProducts.map((product) => ({
+  ...product,
+}));
+
+// ===================================
+// 36. 상품 영역 제목 변경
+// ===================================
+
+productSectionTitle.addEventListener("input", () => {
+  previewProductTitle.textContent = productSectionTitle.value;
+});
+
+productSectionDesc.addEventListener("input", () => {
+  previewProductDesc.textContent = productSectionDesc.value;
+});
+
+// ===================================
+// 37. 상품 목록 미리보기
+// ===================================
+
+function renderProducts() {
+  productGrid.innerHTML = "";
+
+  products.forEach((product) => {
+    const card = document.createElement("article");
+
+    card.className = "product-card";
+
+    const image = document.createElement("img");
+
+    image.src = product.image;
+    image.alt = product.name;
+    image.loading = "lazy";
+
+    image.onerror = () => {
+      image.removeAttribute("src");
+      image.alt = "이미지를 불러올 수 없습니다.";
+    };
+
+    const name = document.createElement("h3");
+
+    name.textContent = product.name;
+
+    const price = document.createElement("p");
+
+    price.textContent = product.price;
+
+    card.append(image, name, price);
+
+    productGrid.appendChild(card);
+  });
+}
+
+// ===================================
+// 38. 상품 편집 목록
+// ===================================
+
+function renderProductList() {
+  productEditorList.innerHTML = "";
+
+  products.forEach((product, index) => {
+    const item = document.createElement("div");
+
+    item.className = "product-editor-item";
+
+    const name = document.createElement("span");
+
+    name.textContent = product.name;
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.type = "button";
+    deleteButton.textContent = "삭제";
+    deleteButton.dataset.index = index;
+
+    item.append(name, deleteButton);
+
+    productEditorList.appendChild(item);
+  });
+}
+
+// ===================================
+// 39. 상품 추가
+// ===================================
+
+addProductButton.addEventListener("click", () => {
+  const name = productNameInput.value.trim();
+  const price = productPriceInput.value.trim();
+  const image = productImageInput.value.trim();
+
+  if (!name) {
+    alert("상품명을 입력해 주세요.");
+    productNameInput.focus();
+    return;
+  }
+
+  if (!price) {
+    alert("상품 가격을 입력해 주세요.");
+    productPriceInput.focus();
+    return;
+  }
+
+  if (!image) {
+    alert("상품 이미지 주소를 입력해 주세요.");
+    productImageInput.focus();
+    return;
+  }
+
+  // 이미지 URL 확인
+  let validImageUrl;
+
+  try {
+    validImageUrl = new URL(image);
+
+    if (
+      validImageUrl.protocol !== "https:" &&
+      validImageUrl.protocol !== "http:"
+    ) {
+      throw new Error("잘못된 주소");
+    }
+  } catch {
+    alert("올바른 이미지 주소를 입력해 주세요.");
+    productImageInput.focus();
+    return;
+  }
+
+  // 상품 데이터 추가
+  products.push({
+    name,
+    price,
+    image: validImageUrl.href,
+  });
+
+  // 입력창 초기화
+  productNameInput.value = "";
+  productPriceInput.value = "";
+  productImageInput.value = "";
+
+  // 화면 갱신
+  renderProducts();
+  renderProductList();
+});
+
+// ===================================
+// 40. 상품 삭제
+// ===================================
+
+productEditorList.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  const index = Number(button.dataset.index);
+
+  if (!Number.isInteger(index) || !products[index]) {
+    return;
+  }
+
+  products.splice(index, 1);
+
+  renderProducts();
+  renderProductList();
+});
+
+// ===================================
+// 41. 푸터 영역 편집
+// ===================================
+
+const footerCompanyInput = document.getElementById("footerCompanyInput");
+
+const footerInfoInput = document.getElementById("footerInfoInput");
+
+const footerContactInput = document.getElementById("footerContactInput");
+
+const footerCopyrightInput = document.getElementById("footerCopyrightInput");
+
+// 푸터 미리보기 요소
+const previewFooterCompany = document.getElementById("previewFooterCompany");
+
+const previewFooterInfo = document.getElementById("previewFooterInfo");
+
+const previewFooterContact = document.getElementById("previewFooterContact");
+
+const previewFooterCopyright = document.getElementById(
+  "previewFooterCopyright",
+);
+
+// ===================================
+// 42. 푸터 실시간 변경
+// ===================================
+
+footerCompanyInput.addEventListener("input", () => {
+  previewFooterCompany.textContent = footerCompanyInput.value;
+});
+
+footerInfoInput.addEventListener("input", () => {
+  previewFooterInfo.textContent = footerInfoInput.value;
+});
+
+footerContactInput.addEventListener("input", () => {
+  previewFooterContact.textContent = footerContactInput.value;
+});
+
+footerCopyrightInput.addEventListener("input", () => {
+  previewFooterCopyright.textContent = footerCopyrightInput.value;
+});
+
+// ===================================
+// 43. 상품 및 푸터 초기화
+// ===================================
+
+function resetProductAndFooter() {
+  // 상품 데이터 초기화
+  products = defaultProducts.map((product) => ({
+    ...product,
+  }));
+
+  // 상품 편집 입력값 초기화
+  productSectionTitle.value = "BEST PRODUCT";
+
+  productSectionDesc.value = "이번 시즌 인기 상품을 만나보세요.";
+
+  productNameInput.value = "";
+  productPriceInput.value = "";
+  productImageInput.value = "";
+
+  // 상품 미리보기 초기화
+  previewProductTitle.textContent = productSectionTitle.value;
+
+  previewProductDesc.textContent = productSectionDesc.value;
+
+  renderProducts();
+  renderProductList();
+
+  // 푸터 초기화
+  footerCompanyInput.value = "MOA COMPANY";
+
+  footerInfoInput.value =
+    "대표자 홍길동 | 사업자등록번호 123-45-67890\n주소 서울특별시 강남구 테헤란로 00";
+
+  footerContactInput.value = "02-1234-5678";
+
+  footerCopyrightInput.value = "Copyright © MOA COMPANY. All rights reserved.";
+
+  previewFooterCompany.textContent = footerCompanyInput.value;
+
+  previewFooterInfo.textContent = footerInfoInput.value;
+
+  previewFooterContact.textContent = footerContactInput.value;
+
+  previewFooterCopyright.textContent = footerCopyrightInput.value;
+}
+
+// ===================================
+// 44. 상품 및 푸터 최초 출력
+// ===================================
+
+renderProducts();
+renderProductList();
