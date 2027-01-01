@@ -109,6 +109,7 @@
         </section>
 
         <!-- 상품 진열 영역 편집 -->
+        <!-- 상품 진열 영역 편집 -->
         <section class="editor-section">
           <h3>상품 진열 영역 편집</h3>
 
@@ -132,40 +133,53 @@
 
           <hr />
 
-          <h3>상품 추가</h3>
+          <h3>상품명 스타일</h3>
 
           <div class="form-group">
-            <label for="productNameInput">상품명</label>
+            <label for="productNameFontSize">상품명 글자 크기</label>
             <input
-              type="text"
-              id="productNameInput"
-              placeholder="상품명을 입력하세요"
+              type="range"
+              id="productNameFontSize"
+              min="10"
+              max="30"
+              value="14"
             />
+            <span id="productNameFontSizeValue">14px</span>
           </div>
 
           <div class="form-group">
-            <label for="productPriceInput">상품 가격</label>
+            <label for="productNameColor">상품명 글자 색상</label>
             <input
-              type="text"
-              id="productPriceInput"
-              placeholder="예: 39,000원"
+              type="color"
+              id="productNameColor"
+              value="#222222"
             />
+          </div>
+
+          <hr />
+
+          <h3>상품 가격 스타일</h3>
+
+          <div class="form-group">
+            <label for="productPriceFontSize">가격 글자 크기</label>
+            <input
+              type="range"
+              id="productPriceFontSize"
+              min="10"
+              max="30"
+              value="14"
+            />
+            <span id="productPriceFontSizeValue">14px</span>
           </div>
 
           <div class="form-group">
-            <label for="productImageInput">상품 이미지 주소</label>
+            <label for="productPriceColor">가격 글자 색상</label>
             <input
-              type="url"
-              id="productImageInput"
-              placeholder="https://example.com/product.jpg"
+              type="color"
+              id="productPriceColor"
+              value="#222222"
             />
           </div>
-
-          <button type="button" id="addProductButton">
-            + 상품 추가
-          </button>
-
-          <div id="productEditorList" class="product-editor-list"></div>
         </section>
 
         <!-- 푸터 영역 편집 -->

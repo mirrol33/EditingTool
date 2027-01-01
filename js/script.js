@@ -689,9 +689,41 @@ resetButton.addEventListener("click", () => {
 
   // 상단 헤더 초기화
   resetHeader();
-
-  // 상품 및 푸터 초기화
   resetProductAndFooter();
+
+  // ===================================
+  // 상품 및 푸터 초기화
+  // ===================================
+
+  function resetProductAndFooter() {
+
+    // 상품 영역 초기화
+    resetProductSection();
+
+
+    // 푸터 초기화
+    footerCompanyInput.value = "MOA COMPANY";
+
+    footerInfoInput.value =
+      "대표자 홍길동 | 사업자등록번호 123-45-67890\n주소 서울특별시 강남구 테헤란로 00";
+
+    footerContactInput.value = "02-1234-5678";
+
+    footerCopyrightInput.value =
+      "Copyright © MOA COMPANY. All rights reserved.";
+
+    previewFooterCompany.textContent =
+      footerCompanyInput.value;
+
+    previewFooterInfo.textContent =
+      footerInfoInput.value;
+
+    previewFooterContact.textContent =
+      footerContactInput.value;
+
+    previewFooterCopyright.textContent =
+      footerCopyrightInput.value;
+  }
 
   // 선택 해제
   selectElement(null);
@@ -1047,77 +1079,111 @@ renderCategoryList();
 // 35. 상품 진열 영역 편집
 // ===================================
 
-// 상품 편집 요소
-const productSectionTitle = document.getElementById("productSectionTitle");
+// 상품 영역 제목 및 설명
+const productSectionTitle = document.getElementById(
+  "productSectionTitle"
+);
 
-const productSectionDesc = document.getElementById("productSectionDesc");
+const productSectionDesc = document.getElementById(
+  "productSectionDesc"
+);
 
-const productNameInput = document.getElementById("productNameInput");
+// 상품명 스타일 편집
+const productNameFontSize = document.getElementById(
+  "productNameFontSize"
+);
 
-const productPriceInput = document.getElementById("productPriceInput");
+const productNameFontSizeValue = document.getElementById(
+  "productNameFontSizeValue"
+);
 
-const productImageInput = document.getElementById("productImageInput");
+const productNameColor = document.getElementById(
+  "productNameColor"
+);
 
-const addProductButton = document.getElementById("addProductButton");
+// 상품 가격 스타일 편집
+const productPriceFontSize = document.getElementById(
+  "productPriceFontSize"
+);
 
-const productEditorList = document.getElementById("productEditorList");
+const productPriceFontSizeValue = document.getElementById(
+  "productPriceFontSizeValue"
+);
+
+const productPriceColor = document.getElementById(
+  "productPriceColor"
+);
 
 // 상품 미리보기 요소
-const previewProductTitle = document.getElementById("previewProductTitle");
+const previewProductTitle = document.getElementById(
+  "previewProductTitle"
+);
 
-const previewProductDesc = document.getElementById("previewProductDesc");
+const previewProductDesc = document.getElementById(
+  "previewProductDesc"
+);
 
 const productGrid = document.getElementById("productGrid");
 
-// 기본 상품 데이터
+
+// ===================================
+// 36. 기본 상품 데이터
+// ===================================
+
+// 현재는 디자인 확인용 샘플 데이터
+// 추후 카페24 상품진열 모듈 연결 시 교체 예정
+
 const defaultProducts = [
   {
     name: "데일리 셔츠",
     price: "39,000원",
-    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600",
+    image:
+      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600",
   },
   {
     name: "베이직 니트",
     price: "45,000원",
-    image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600",
+    image:
+      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600",
   },
   {
     name: "캐주얼 가방",
     price: "59,000원",
-    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600",
+    image:
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600",
   },
   {
     name: "시즌 스커트",
     price: "42,000원",
-    image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600",
+    image:
+      "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600",
   },
 ];
 
-// 현재 상품 데이터
-let products = defaultProducts.map((product) => ({
-  ...product,
-}));
 
 // ===================================
-// 36. 상품 영역 제목 변경
+// 37. 상품 영역 제목 및 설명 변경
 // ===================================
 
 productSectionTitle.addEventListener("input", () => {
-  previewProductTitle.textContent = productSectionTitle.value;
+  previewProductTitle.textContent =
+    productSectionTitle.value;
 });
 
 productSectionDesc.addEventListener("input", () => {
-  previewProductDesc.textContent = productSectionDesc.value;
+  previewProductDesc.textContent =
+    productSectionDesc.value;
 });
 
+
 // ===================================
-// 37. 상품 목록 미리보기
+// 38. 상품 목록 미리보기
 // ===================================
 
 function renderProducts() {
   productGrid.innerHTML = "";
 
-  products.forEach((product) => {
+  defaultProducts.forEach((product) => {
     const card = document.createElement("article");
 
     card.className = "product-card";
@@ -1147,209 +1213,111 @@ function renderProducts() {
   });
 }
 
-// ===================================
-// 38. 상품 편집 목록
-// ===================================
-
-function renderProductList() {
-  productEditorList.innerHTML = "";
-
-  products.forEach((product, index) => {
-    const item = document.createElement("div");
-
-    item.className = "product-editor-item";
-
-    const name = document.createElement("span");
-
-    name.textContent = product.name;
-
-    const deleteButton = document.createElement("button");
-
-    deleteButton.type = "button";
-    deleteButton.textContent = "삭제";
-    deleteButton.dataset.index = index;
-
-    item.append(name, deleteButton);
-
-    productEditorList.appendChild(item);
-  });
-}
 
 // ===================================
-// 39. 상품 추가
+// 39. 상품명 글자 크기 변경
 // ===================================
 
-addProductButton.addEventListener("click", () => {
-  const name = productNameInput.value.trim();
-  const price = productPriceInput.value.trim();
-  const image = productImageInput.value.trim();
+productNameFontSize.addEventListener("input", () => {
+  const size = productNameFontSize.value;
 
-  if (!name) {
-    alert("상품명을 입력해 주세요.");
-    productNameInput.focus();
-    return;
-  }
+  productGrid.style.setProperty(
+    "--product-name-size",
+    `${size}px`
+  );
 
-  if (!price) {
-    alert("상품 가격을 입력해 주세요.");
-    productPriceInput.focus();
-    return;
-  }
-
-  if (!image) {
-    alert("상품 이미지 주소를 입력해 주세요.");
-    productImageInput.focus();
-    return;
-  }
-
-  // 이미지 URL 확인
-  let validImageUrl;
-
-  try {
-    validImageUrl = new URL(image);
-
-    if (
-      validImageUrl.protocol !== "https:" &&
-      validImageUrl.protocol !== "http:"
-    ) {
-      throw new Error("잘못된 주소");
-    }
-  } catch {
-    alert("올바른 이미지 주소를 입력해 주세요.");
-    productImageInput.focus();
-    return;
-  }
-
-  // 상품 데이터 추가
-  products.push({
-    name,
-    price,
-    image: validImageUrl.href,
-  });
-
-  // 입력창 초기화
-  productNameInput.value = "";
-  productPriceInput.value = "";
-  productImageInput.value = "";
-
-  // 화면 갱신
-  renderProducts();
-  renderProductList();
+  productNameFontSizeValue.textContent = `${size}px`;
 });
 
+
 // ===================================
-// 40. 상품 삭제
+// 40. 상품명 글자 색상 변경
 // ===================================
 
-productEditorList.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
-
-  if (!button) return;
-
-  const index = Number(button.dataset.index);
-
-  if (!Number.isInteger(index) || !products[index]) {
-    return;
-  }
-
-  products.splice(index, 1);
-
-  renderProducts();
-  renderProductList();
+productNameColor.addEventListener("input", () => {
+  productGrid.style.setProperty(
+    "--product-name-color",
+    productNameColor.value
+  );
 });
 
-// ===================================
-// 41. 푸터 영역 편집
-// ===================================
-
-const footerCompanyInput = document.getElementById("footerCompanyInput");
-
-const footerInfoInput = document.getElementById("footerInfoInput");
-
-const footerContactInput = document.getElementById("footerContactInput");
-
-const footerCopyrightInput = document.getElementById("footerCopyrightInput");
-
-// 푸터 미리보기 요소
-const previewFooterCompany = document.getElementById("previewFooterCompany");
-
-const previewFooterInfo = document.getElementById("previewFooterInfo");
-
-const previewFooterContact = document.getElementById("previewFooterContact");
-
-const previewFooterCopyright = document.getElementById(
-  "previewFooterCopyright",
-);
 
 // ===================================
-// 42. 푸터 실시간 변경
+// 41. 상품 가격 글자 크기 변경
 // ===================================
 
-footerCompanyInput.addEventListener("input", () => {
-  previewFooterCompany.textContent = footerCompanyInput.value;
+productPriceFontSize.addEventListener("input", () => {
+  const size = productPriceFontSize.value;
+
+  productGrid.style.setProperty(
+    "--product-price-size",
+    `${size}px`
+  );
+
+  productPriceFontSizeValue.textContent = `${size}px`;
 });
 
-footerInfoInput.addEventListener("input", () => {
-  previewFooterInfo.textContent = footerInfoInput.value;
-});
-
-footerContactInput.addEventListener("input", () => {
-  previewFooterContact.textContent = footerContactInput.value;
-});
-
-footerCopyrightInput.addEventListener("input", () => {
-  previewFooterCopyright.textContent = footerCopyrightInput.value;
-});
 
 // ===================================
-// 43. 상품 및 푸터 초기화
+// 42. 상품 가격 글자 색상 변경
 // ===================================
 
-function resetProductAndFooter() {
-  // 상품 데이터 초기화
-  products = defaultProducts.map((product) => ({
-    ...product,
-  }));
+productPriceColor.addEventListener("input", () => {
+  productGrid.style.setProperty(
+    "--product-price-color",
+    productPriceColor.value
+  );
+});
 
-  // 상품 편집 입력값 초기화
+
+// ===================================
+// 43. 상품 영역 초기화
+// ===================================
+
+function resetProductSection() {
+
+  // 제목 및 설명 초기화
   productSectionTitle.value = "BEST PRODUCT";
 
-  productSectionDesc.value = "이번 시즌 인기 상품을 만나보세요.";
+  productSectionDesc.value =
+    "이번 시즌 인기 상품을 만나보세요.";
 
-  productNameInput.value = "";
-  productPriceInput.value = "";
-  productImageInput.value = "";
+  previewProductTitle.textContent =
+    productSectionTitle.value;
 
-  // 상품 미리보기 초기화
-  previewProductTitle.textContent = productSectionTitle.value;
+  previewProductDesc.textContent =
+    productSectionDesc.value;
 
-  previewProductDesc.textContent = productSectionDesc.value;
 
-  renderProducts();
-  renderProductList();
+  // 상품명 스타일 초기화
+  productNameFontSize.value = 14;
 
-  // 푸터 초기화
-  footerCompanyInput.value = "MOA COMPANY";
+  productNameFontSizeValue.textContent = "14px";
 
-  footerInfoInput.value =
-    "대표자 홍길동 | 사업자등록번호 123-45-67890\n주소 서울특별시 강남구 테헤란로 00";
+  productNameColor.value = "#222222";
 
-  footerContactInput.value = "02-1234-5678";
 
-  footerCopyrightInput.value = "Copyright © MOA COMPANY. All rights reserved.";
+  // 가격 스타일 초기화
+  productPriceFontSize.value = 14;
 
-  previewFooterCompany.textContent = footerCompanyInput.value;
+  productPriceFontSizeValue.textContent = "14px";
 
-  previewFooterInfo.textContent = footerInfoInput.value;
+  productPriceColor.value = "#222222";
 
-  previewFooterContact.textContent = footerContactInput.value;
 
-  previewFooterCopyright.textContent = footerCopyrightInput.value;
+  // 미리보기 스타일 초기화
+  productGrid.style.removeProperty("--product-name-size");
+
+  productGrid.style.removeProperty("--product-name-color");
+
+  productGrid.style.removeProperty("--product-price-size");
+
+  productGrid.style.removeProperty("--product-price-color");
 }
 
+
 // ===================================
-// 44. 상품 및 푸터 최초 출력
+// 44. 상품 영역 최초 출력
 // ===================================
 
 renderProducts();
-renderProductList();

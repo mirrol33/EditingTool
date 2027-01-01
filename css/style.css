@@ -599,7 +599,9 @@ button {
   gap: 20px;
 }
 
-/* 상품 카드 */
+/* ===================================
+   상품 카드 스타일
+=================================== */
 
 .product-card {
   min-width: 0;
@@ -614,15 +616,19 @@ button {
   background: #f5f5f5;
 }
 
+/* 상품명 */
 .product-card h3 {
   margin: 15px 0 8px;
-  font-size: 14px;
+  font-size: var(--product-name-size, 14px);
+  color: var(--product-name-color, #222222);
   font-weight: 500;
 }
 
+/* 상품 가격 */
 .product-card p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--product-price-size, 14px);
+  color: var(--product-price-color, #222222);
   font-weight: 700;
 }
 
@@ -723,12 +729,9 @@ button {
   gap: 15px 10px;
 }
 
-.shop-preview.mobile .product-card h3 {
-  font-size: 12px;
-}
-
+.shop-preview.mobile .product-card h3,
 .shop-preview.mobile .product-card p {
-  font-size: 12px;
+  font-size: inherit;
 }
 
 .shop-preview.mobile .shop-footer {
