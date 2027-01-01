@@ -1,3 +1,4 @@
+
 // ===================================
 // 1. HTML 요소 가져오기
 // ===================================
@@ -12,13 +13,12 @@ const previewTitle = document.getElementById("previewTitle");
 const previewDesc = document.getElementById("previewDesc");
 const bannerImage = document.getElementById("bannerImage");
 const previewShopButton = document.getElementById("previewShopButton");
-
 const shopPreview = document.getElementById("shopPreview");
 
 // 선택 정보
 const selectedElement = document.getElementById("selectedElement");
 
-// 버튼
+// 화면 전환 및 초기화 버튼
 const pcButton = document.getElementById("pcButton");
 const mobileButton = document.getElementById("mobileButton");
 const resetButton = document.getElementById("resetButton");
@@ -26,9 +26,7 @@ const resetButton = document.getElementById("resetButton");
 // 요소 관리 버튼
 const addTextButton = document.getElementById("addTextButton");
 const addButtonElement = document.getElementById("addButtonElement");
-const duplicateElementButton = document.getElementById(
-  "duplicateElementButton",
-);
+const duplicateElementButton = document.getElementById("duplicateElementButton");
 const deleteElementButton = document.getElementById("deleteElementButton");
 
 // 스타일 편집
@@ -38,14 +36,10 @@ const fontSizeInput = document.getElementById("fontSizeInput");
 const fontColorInput = document.getElementById("fontColorInput");
 const fontWeightInput = document.getElementById("fontWeightInput");
 const backgroundColorInput = document.getElementById("backgroundColorInput");
-const backgroundOpacityInput = document.getElementById(
-  "backgroundOpacityInput",
-);
+const backgroundOpacityInput = document.getElementById("backgroundOpacityInput");
 
 const fontSizeValue = document.getElementById("fontSizeValue");
-const backgroundOpacityValue = document.getElementById(
-  "backgroundOpacityValue",
-);
+const backgroundOpacityValue = document.getElementById("backgroundOpacityValue");
 
 const styleResetButton = document.getElementById("styleResetButton");
 
@@ -54,6 +48,7 @@ const buttonEditorGroup = document.getElementById("buttonEditorGroup");
 const buttonTextInput = document.getElementById("buttonTextInput");
 const buttonLinkInput = document.getElementById("buttonLinkInput");
 const buttonLinkTarget = document.getElementById("buttonLinkTarget");
+
 
 // ===================================
 // 2. 기본 데이터
@@ -66,7 +61,6 @@ const defaultData = {
   buttonLink: "#",
 };
 
-// 기본 스타일 저장
 const defaultStyles = new Map();
 
 [previewTitle, previewDesc, previewShopButton].forEach((element) => {
@@ -79,10 +73,12 @@ let currentSelected = null;
 // 업로드 이미지 URL
 let uploadedImageUrl = null;
 
+
 // ===================================
-// 3. RGB 색상 변환
+// 3. 공통 함수
 // ===================================
 
+// RGB 색상을 HEX로 변환
 function rgbToHex(color) {
   const values = color.match(/\d+/g);
 
@@ -101,15 +97,12 @@ function rgbToHex(color) {
   );
 }
 
-// 텍스트 앞뒤 공백만 제거하고 내부 띄어쓰기는 유지
+// 텍스트 앞뒤 공백만 제거
 function cleanText(element) {
   return element.textContent.trim();
 }
 
-// ===================================
-// 4. 스타일 편집 가능 여부
-// ===================================
-
+// 스타일 편집 가능 여부
 function isStyleEditable(element) {
   if (!element) return false;
 
@@ -122,85 +115,19 @@ function isStyleEditable(element) {
   ].includes(element.dataset.type);
 }
 
-// ===================================
-// 5. 요소 선택
-// ===================================
+// 버튼 요소인지 확인
+function isButtonElement(element) {
+  if (!element) return false;
 
-function selectElement(element) {
-  // 기존 선택 해제
-  document.querySelectorAll(".editable-element.selected").forEach((item) => {
-    item.classList.remove("selected");
-  });
-
-  currentSelected = element;
-
-  if (!element) {
-    selectedElement.textContent = "선택되지 않음";
-
-    titleInput.value = "";
-    descInput.value = "";
-
-    buttonEditorGroup.hidden = true;
-
-    setStyleControlsDisabled(true);
-    return;
-  }
-
-  element.classList.add("selected");
-
-  const typeNames = {
-    title: "메인 제목",
-    description: "메인 설명",
-    image: "배너 이미지",
-    shopButton: "SHOP NOW 버튼",
-    customText: "추가 텍스트",
-    customButton: "추가 버튼",
-  };
-
-  selectedElement.textContent = typeNames[element.dataset.type] || "기타 요소";
-
-  // 선택한 제목 요소의 텍스트 표시
-  if (element.dataset.type === "title") {
-    titleInput.value = cleanText(element);
-  }
-
-  // 선택한 설명 요소의 텍스트 표시
-  if (element.dataset.type === "description") {
-    descInput.value = cleanText(element);
-  }
-
-  // 버튼 편집 영역
-  const isButton =
+  return (
     element.dataset.type === "shopButton" ||
-    element.dataset.type === "customButton";
-
-  buttonEditorGroup.hidden = !isButton;
-
-  if (isButton) {
-    buttonTextInput.value = element.textContent.trim();
-
-    buttonLinkInput.value =
-      element.tagName === "A"
-        ? element.getAttribute("href") || ""
-        : element.dataset.link || "";
-
-    buttonLinkTarget.value =
-      element.tagName === "A"
-        ? element.getAttribute("target") || "_self"
-        : element.dataset.linkTarget || "_self";
-  }
-
-  // 입력창 선택 표시
-  titleInput.classList.toggle("editing", element.dataset.type === "title");
-
-  descInput.classList.toggle("editing", element.dataset.type === "description");
-
-  // 스타일 편집 연결
-  loadStyleControls(element);
+    element.dataset.type === "customButton"
+  );
 }
 
+
 // ===================================
-// 6. 스타일 컨트롤 비활성화
+// 4. 스타일 컨트롤 비활성화
 // ===================================
 
 function setStyleControlsDisabled(disabled) {
@@ -216,8 +143,9 @@ function setStyleControlsDisabled(disabled) {
   });
 }
 
+
 // ===================================
-// 7. 스타일 불러오기
+// 5. 스타일 불러오기
 // ===================================
 
 function loadStyleControls(element) {
@@ -234,7 +162,6 @@ function loadStyleControls(element) {
   const fontSize = parseInt(style.fontSize, 10) || 20;
 
   fontSizeInput.value = Math.min(80, Math.max(12, fontSize));
-
   fontSizeValue.textContent = `${fontSize}px`;
 
   // 글자 색상
@@ -243,9 +170,10 @@ function loadStyleControls(element) {
   // 글자 굵기
   fontWeightInput.value = style.fontWeight;
 
-  // 배경색 및 투명도
+  // 배경색
   backgroundColorInput.value = rgbToHex(style.backgroundColor);
 
+  // 배경 투명도
   const backgroundValues = style.backgroundColor.match(/[\d.]+/g);
 
   let opacity = 0;
@@ -264,8 +192,93 @@ function loadStyleControls(element) {
   backgroundOpacityValue.textContent = `${opacity}%`;
 }
 
+
 // ===================================
-// 8. 스타일 적용
+// 6. 요소 선택
+// ===================================
+
+function selectElement(element) {
+  // 기존 선택 해제
+  document.querySelectorAll(".editable-element.selected").forEach((item) => {
+    item.classList.remove("selected");
+  });
+
+  // 입력창 편집 표시 초기화
+  titleInput.classList.remove("editing");
+  descInput.classList.remove("editing");
+
+  currentSelected = element;
+
+  // 선택된 요소가 없는 경우
+  if (!element) {
+    selectedElement.textContent = "선택되지 않음";
+
+    titleInput.value = "";
+    descInput.value = "";
+
+    buttonTextInput.value = "";
+    buttonLinkInput.value = "";
+    buttonLinkTarget.value = "_self";
+
+    buttonEditorGroup.hidden = true;
+
+    setStyleControlsDisabled(true);
+
+    return;
+  }
+
+  element.classList.add("selected");
+
+  const typeNames = {
+    title: "메인 제목",
+    description: "메인 설명",
+    image: "배너 이미지",
+    shopButton: "SHOP NOW 버튼",
+    customText: "추가 텍스트",
+    customButton: "추가 버튼",
+  };
+
+  selectedElement.textContent =
+    typeNames[element.dataset.type] || "기타 요소";
+
+  // 제목 선택
+  if (element.dataset.type === "title") {
+    titleInput.value = cleanText(element);
+    titleInput.classList.add("editing");
+  }
+
+  // 설명 선택
+  if (element.dataset.type === "description") {
+    descInput.value = cleanText(element);
+    descInput.classList.add("editing");
+  }
+
+  // 버튼 선택
+  const isButton = isButtonElement(element);
+
+  buttonEditorGroup.hidden = !isButton;
+
+  if (isButton) {
+    buttonTextInput.value = element.textContent.trim();
+
+    buttonLinkInput.value =
+      element.tagName === "A"
+        ? element.getAttribute("href") || ""
+        : element.dataset.link || "";
+
+    buttonLinkTarget.value =
+      element.tagName === "A"
+        ? element.getAttribute("target") || "_self"
+        : element.dataset.linkTarget || "_self";
+  }
+
+  // 스타일 불러오기
+  loadStyleControls(element);
+}
+
+
+// ===================================
+// 7. 스타일 적용
 // ===================================
 
 function applyElementStyle() {
@@ -283,19 +296,21 @@ function applyElementStyle() {
   currentSelected.style.color = fontColor;
   currentSelected.style.fontWeight = fontWeight;
 
-  currentSelected.style.backgroundColor = `rgba(
-      ${parseInt(backgroundColor.slice(1, 3), 16)},
-      ${parseInt(backgroundColor.slice(3, 5), 16)},
-      ${parseInt(backgroundColor.slice(5, 7), 16)},
-      ${opacity}
-    )`;
+  const red = parseInt(backgroundColor.slice(1, 3), 16);
+  const green = parseInt(backgroundColor.slice(3, 5), 16);
+  const blue = parseInt(backgroundColor.slice(5, 7), 16);
+
+  currentSelected.style.backgroundColor =
+    `rgba(${red}, ${green}, ${blue}, ${opacity})`;
 
   fontSizeValue.textContent = `${fontSize}px`;
-  backgroundOpacityValue.textContent = `${backgroundOpacityInput.value}%`;
+  backgroundOpacityValue.textContent =
+    `${backgroundOpacityInput.value}%`;
 }
 
+
 // ===================================
-// 9. 스타일 입력 이벤트
+// 8. 스타일 입력 이벤트
 // ===================================
 
 [
@@ -308,8 +323,9 @@ function applyElementStyle() {
   input.addEventListener("input", applyElementStyle);
 });
 
+
 // ===================================
-// 10. 스타일 초기화
+// 9. 스타일 초기화
 // ===================================
 
 styleResetButton.addEventListener("click", () => {
@@ -319,9 +335,7 @@ styleResetButton.addEventListener("click", () => {
 
   const defaultStyle = defaultStyles.get(currentSelected);
 
-  if (defaultStyle === undefined) {
-    currentSelected.removeAttribute("style");
-  } else if (defaultStyle === null) {
+  if (defaultStyle === undefined || defaultStyle === null) {
     currentSelected.removeAttribute("style");
   } else {
     currentSelected.setAttribute("style", defaultStyle);
@@ -330,44 +344,46 @@ styleResetButton.addEventListener("click", () => {
   loadStyleControls(currentSelected);
 });
 
+
 // ===================================
-// 11. 메인 제목 편집
+// 10. 메인 제목 편집
 // ===================================
 
 titleInput.addEventListener("click", () => {
-  // 제목 요소가 선택되어 있지 않으면 원본 선택
   if (!currentSelected || currentSelected.dataset.type !== "title") {
     selectElement(previewTitle);
   }
 });
 
 titleInput.addEventListener("input", () => {
-  // 선택된 제목 요소에 입력 내용 적용
   if (currentSelected && currentSelected.dataset.type === "title") {
     currentSelected.textContent = titleInput.value;
   }
 });
 
+
 // ===================================
-// 12. 메인 설명 편집
+// 11. 메인 설명 편집
 // ===================================
 
 descInput.addEventListener("click", () => {
-  // 설명 요소가 선택되어 있지 않으면 원본 선택
   if (!currentSelected || currentSelected.dataset.type !== "description") {
     selectElement(previewDesc);
   }
 });
 
 descInput.addEventListener("input", () => {
-  // 선택된 설명 요소에 입력 내용 적용
-  if (currentSelected && currentSelected.dataset.type === "description") {
+  if (
+    currentSelected &&
+    currentSelected.dataset.type === "description"
+  ) {
     currentSelected.textContent = descInput.value;
   }
 });
 
+
 // ===================================
-// 13. 배너 이미지 업로드
+// 12. 배너 이미지 업로드
 // ===================================
 
 imageInput.addEventListener("click", () => {
@@ -400,8 +416,9 @@ imageInput.addEventListener("change", (event) => {
   bannerImage.src = uploadedImageUrl;
 });
 
+
 // ===================================
-// 14. PC 미리보기
+// 13. PC 미리보기
 // ===================================
 
 pcButton.addEventListener("click", () => {
@@ -411,8 +428,9 @@ pcButton.addEventListener("click", () => {
   mobileButton.classList.remove("active");
 });
 
+
 // ===================================
-// 15. 모바일 미리보기
+// 14. 모바일 미리보기
 // ===================================
 
 mobileButton.addEventListener("click", () => {
@@ -422,62 +440,75 @@ mobileButton.addEventListener("click", () => {
   pcButton.classList.remove("active");
 });
 
+
 // ===================================
-// 16. 요소 추가
+// 15. 요소 추가
 // ===================================
 
 function addNewElement(type) {
-  // 선택된 요소가 없으면 추가 불가
   if (!currentSelected) {
     alert("먼저 미리보기에서 기준이 될 요소를 선택해 주세요.");
     return;
   }
 
-  const element = document.createElement(type === "text" ? "p" : "button");
+  const element = document.createElement(
+    type === "text" ? "p" : "button"
+  );
 
   element.id = `custom-${Date.now()}`;
 
   element.classList.add(
     "editable-element",
-    type === "text" ? "custom-text-element" : "custom-button-element",
+    type === "text"
+      ? "custom-text-element"
+      : "custom-button-element"
   );
 
-  element.dataset.type = type === "text" ? "customText" : "customButton";
+  element.dataset.type =
+    type === "text" ? "customText" : "customButton";
 
   if (type === "text") {
     element.textContent = "새로운 텍스트";
   } else {
     element.textContent = "버튼";
     element.type = "button";
+    element.dataset.link = "";
+    element.dataset.linkTarget = "_self";
   }
 
-  // 모든 새 요소는 기존 텍스트 영역에 왼쪽 정렬로 추가
   const bannerText = document.querySelector(".banner-text");
+
+  if (!bannerText) {
+    alert("텍스트 영역을 찾을 수 없습니다.");
+    return;
+  }
 
   bannerText.appendChild(element);
 
-  // 새 요소 선택
   selectElement(element);
 }
 
+
 // ===================================
-// 17. 텍스트 추가
+// 16. 텍스트 추가
 // ===================================
 
 addTextButton.addEventListener("click", () => {
   addNewElement("text");
 });
 
+
 // ===================================
-// 18. 버튼 추가
+// 17. 버튼 추가
 // ===================================
 
 addButtonElement.addEventListener("click", () => {
   addNewElement("button");
 });
 
+
 // ===================================
-// 19. 요소 복제
+// 18. 요소 복제
 // ===================================
 
 duplicateElementButton.addEventListener("click", () => {
@@ -492,15 +523,17 @@ duplicateElementButton.addEventListener("click", () => {
 
   clone.classList.remove("selected");
 
-  // 기본 요소도 복제 가능
+  // 복제 요소 구분
+  clone.dataset.duplicated = "true";
+
   currentSelected.after(clone);
 
-  // 복제된 요소 선택
   selectElement(clone);
 });
 
+
 // ===================================
-// 20. 요소 삭제
+// 19. 요소 삭제
 // ===================================
 
 deleteElementButton.addEventListener("click", () => {
@@ -509,7 +542,6 @@ deleteElementButton.addEventListener("click", () => {
     return;
   }
 
-  // 기본 요소는 삭제 불가
   const protectedElements = [
     previewTitle,
     previewDesc,
@@ -517,6 +549,7 @@ deleteElementButton.addEventListener("click", () => {
     previewShopButton,
   ];
 
+  // 기본 요소는 삭제할 수 없음
   if (protectedElements.includes(currentSelected)) {
     alert("기본 쇼핑몰 요소는 삭제할 수 없습니다.");
     return;
@@ -527,8 +560,9 @@ deleteElementButton.addEventListener("click", () => {
   selectElement(null);
 });
 
+
 // ===================================
-// 21. 미리보기 요소 선택
+// 20. 미리보기 요소 선택
 // ===================================
 
 shopPreview.addEventListener("click", (event) => {
@@ -538,21 +572,27 @@ shopPreview.addEventListener("click", (event) => {
     return;
   }
 
-  // 편집 중에는 SHOP NOW 링크 이동 방지
+  // SHOP NOW 링크 이동 방지
   if (element.dataset.type === "shopButton") {
+    event.preventDefault();
+  }
+
+  // 추가 버튼 링크 이동 방지: 편집 모드에서 선택 우선
+  if (element.dataset.type === "customButton") {
     event.preventDefault();
   }
 
   selectElement(element);
 
-  // 이미지 클릭 시 파일 선택창 열기
+  // 이미지 클릭 시 파일 선택
   if (element.dataset.type === "image") {
     imageInput.click();
   }
 });
 
+
 // ===================================
-// 22. 키보드로 요소 선택
+// 21. 키보드로 요소 선택
 // ===================================
 
 shopPreview.addEventListener("keydown", (event) => {
@@ -562,7 +602,9 @@ shopPreview.addEventListener("keydown", (event) => {
 
   const element = event.target.closest(".editable-element");
 
-  if (!element) return;
+  if (!element || !shopPreview.contains(element)) {
+    return;
+  }
 
   event.preventDefault();
 
@@ -573,28 +615,23 @@ shopPreview.addEventListener("keydown", (event) => {
   }
 });
 
+
 // ===================================
-// 23. 버튼 링크 편집
+// 22. 버튼 링크 편집
 // ===================================
 
-// 버튼 링크 적용 함수
 function applyButtonLink() {
-  if (!currentSelected) return;
-
-  const type = currentSelected.dataset.type;
-
-  if (type !== "shopButton" && type !== "customButton") {
+  if (!isButtonElement(currentSelected)) {
     return;
   }
 
   const link = buttonLinkInput.value.trim();
   const target = buttonLinkTarget.value;
 
-  // URL 입력값이 없으면 기본 링크 적용
   if (!link) {
     if (currentSelected.tagName === "A") {
       currentSelected.setAttribute("href", "#");
-      currentSelected.removeAttribute("target");
+      currentSelected.setAttribute("target", "_self");
       currentSelected.removeAttribute("rel");
     } else {
       currentSelected.dataset.link = "";
@@ -604,11 +641,11 @@ function applyButtonLink() {
     return;
   }
 
-  // URL 유효성 검사
   try {
-    const url = new URL(link);
+    // 상대경로, 절대경로 모두 허용
+    const url = new URL(link, window.location.href);
 
-    if (url.protocol !== "http:" && url.protocol !== "https:") {
+    if (!["http:", "https:"].includes(url.protocol)) {
       alert("http 또는 https 주소만 입력할 수 있습니다.");
       return;
     }
@@ -618,146 +655,45 @@ function applyButtonLink() {
       currentSelected.setAttribute("target", target);
 
       if (target === "_blank") {
-        currentSelected.setAttribute("rel", "noopener noreferrer");
+        currentSelected.setAttribute(
+          "rel",
+          "noopener noreferrer"
+        );
       } else {
         currentSelected.removeAttribute("rel");
       }
     } else {
-      // 일반 버튼은 링크 정보를 데이터 속성에 저장
       currentSelected.dataset.link = url.href;
       currentSelected.dataset.linkTarget = target;
     }
   } catch {
-    // URL 입력 중 완성되지 않은 주소는 적용하지 않음
+    alert("올바른 링크 주소를 입력해 주세요.");
   }
 }
 
-// 링크 주소 변경
 buttonLinkInput.addEventListener("change", applyButtonLink);
-
-// 링크 열기 방식 변경
 buttonLinkTarget.addEventListener("change", applyButtonLink);
 
-// ===================================
-// 24. 전체 초기화
-// ===================================
-
-resetButton.addEventListener("click", () => {
-  const confirmed = confirm("모든 편집 내용을 초기화하시겠습니까?");
-
-  if (!confirmed) return;
-
-  // 제목과 설명 복원
-  titleInput.value = defaultData.title;
-  descInput.value = defaultData.desc;
-
-  previewTitle.textContent = defaultData.title;
-  previewDesc.textContent = defaultData.desc;
-
-  // 배너 이미지 복원
-  if (uploadedImageUrl) {
-    URL.revokeObjectURL(uploadedImageUrl);
-    uploadedImageUrl = null;
-  }
-
-  bannerImage.src = defaultData.image;
-  imageInput.value = "";
-
-  // 버튼 링크 복원
-  previewShopButton.setAttribute("href", defaultData.buttonLink);
-  previewShopButton.setAttribute("target", "_self");
-  previewShopButton.removeAttribute("rel");
-
-  buttonLinkInput.value = "";
-  buttonLinkTarget.value = "_self";
-
-  // 추가 요소 삭제
-  document
-    .querySelectorAll(".custom-text-element, .custom-button-element")
-    .forEach((element) => {
-      element.remove();
-    });
-
-  // 기본 요소 스타일 초기화
-  defaultStyles.forEach((style, element) => {
-    if (style === null) {
-      element.removeAttribute("style");
-    } else {
-      element.setAttribute("style", style);
-    }
-  });
-
-  // 상단 헤더 초기화
-  resetHeader();
-  resetProductAndFooter();
-
-  // ===================================
-  // 상품 및 푸터 초기화
-  // ===================================
-
-  function resetProductAndFooter() {
-
-    // 상품 영역 초기화
-    resetProductSection();
-
-
-    // 푸터 초기화
-    footerCompanyInput.value = "MOA COMPANY";
-
-    footerInfoInput.value =
-      "대표자 홍길동 | 사업자등록번호 123-45-67890\n주소 서울특별시 강남구 테헤란로 00";
-
-    footerContactInput.value = "02-1234-5678";
-
-    footerCopyrightInput.value =
-      "Copyright © MOA COMPANY. All rights reserved.";
-
-    previewFooterCompany.textContent =
-      footerCompanyInput.value;
-
-    previewFooterInfo.textContent =
-      footerInfoInput.value;
-
-    previewFooterContact.textContent =
-      footerContactInput.value;
-
-    previewFooterCopyright.textContent =
-      footerCopyrightInput.value;
-  }
-
-  // 선택 해제
-  selectElement(null);
-
-  // PC 화면 복원
-  shopPreview.classList.remove("mobile");
-
-  pcButton.classList.add("active");
-  mobileButton.classList.remove("active");
-});
 
 // ===================================
-// 버튼 텍스트 변경
+// 23. 버튼 텍스트 변경
 // ===================================
 
 buttonTextInput.addEventListener("input", () => {
-  if (!currentSelected) return;
-
-  const type = currentSelected.dataset.type;
-
-  if (type !== "shopButton" && type !== "customButton") {
+  if (!isButtonElement(currentSelected)) {
     return;
   }
 
   currentSelected.textContent = buttonTextInput.value;
 });
 
+
 // ===================================
-// 25. 상단 헤더 편집 기능
+// 24. 상단 헤더 편집 기능
 // ===================================
 
 // 헤더 요소
 const logoInput = document.getElementById("logoInput");
-
 const removeLogoButton = document.getElementById("removeLogoButton");
 
 const logoWidthInput = document.getElementById("logoWidthInput");
@@ -774,7 +710,7 @@ const addCategoryButton = document.getElementById("addCategoryButton");
 const categoryList = document.getElementById("categoryList");
 const previewCategoryMenu = document.getElementById("previewCategoryMenu");
 
-// 기본 카테고리 데이터
+// 기본 카테고리
 const defaultCategories = [
   { name: "NEW", link: "#" },
   { name: "BEST", link: "#" },
@@ -782,27 +718,25 @@ const defaultCategories = [
   { name: "ABOUT", link: "#" },
 ];
 
-// 현재 카테고리 데이터
 let categories = defaultCategories.map((category) => ({
   ...category,
 }));
 
-// 수정 중인 카테고리 번호
 let editingCategoryIndex = null;
-
-// 업로드한 로고 이미지 주소
 let uploadedLogoUrl = null;
 
+
 // ===================================
-// 26. 로고 텍스트 변경
+// 25. 로고 텍스트 변경
 // ===================================
 
 logoTextInput.addEventListener("input", () => {
   previewLogoText.textContent = logoTextInput.value;
 });
 
+
 // ===================================
-// 27. 로고 이미지 업로드
+// 26. 로고 이미지 업로드
 // ===================================
 
 logoInput.addEventListener("change", (event) => {
@@ -822,7 +756,6 @@ logoInput.addEventListener("change", (event) => {
     return;
   }
 
-  // 기존 이미지 주소 해제
   if (uploadedLogoUrl) {
     URL.revokeObjectURL(uploadedLogoUrl);
   }
@@ -832,31 +765,28 @@ logoInput.addEventListener("change", (event) => {
   previewLogoImage.src = uploadedLogoUrl;
   previewLogoImage.hidden = false;
 
-  // 이미지가 있으면 텍스트 로고 숨김
   previewLogoText.hidden = true;
 });
 
+
 // ===================================
-// 로고 이미지 삭제
+// 27. 로고 이미지 삭제
 // ===================================
 
 removeLogoButton.addEventListener("click", () => {
-  // 업로드한 이미지 주소 해제
   if (uploadedLogoUrl) {
     URL.revokeObjectURL(uploadedLogoUrl);
     uploadedLogoUrl = null;
   }
 
-  // 파일 선택 초기화
   logoInput.value = "";
 
-  // 미리보기 이미지 제거
   previewLogoImage.removeAttribute("src");
   previewLogoImage.hidden = true;
 
-  // 텍스트 로고 다시 표시
   previewLogoText.hidden = false;
 });
+
 
 // ===================================
 // 28. 로고 크기 조절
@@ -869,6 +799,7 @@ logoWidthInput.addEventListener("input", () => {
 
   logoWidthValue.textContent = `${width}px`;
 });
+
 
 // ===================================
 // 29. 카테고리 메뉴 미리보기
@@ -886,6 +817,7 @@ function renderCategoryMenu() {
     previewCategoryMenu.appendChild(link);
   });
 }
+
 
 // ===================================
 // 30. 카테고리 편집 목록 표시
@@ -926,6 +858,7 @@ function renderCategoryList() {
   });
 }
 
+
 // ===================================
 // 31. 카테고리 추가 및 수정
 // ===================================
@@ -940,7 +873,6 @@ addCategoryButton.addEventListener("click", () => {
     return;
   }
 
-  // 링크가 입력된 경우 URL 확인
   if (link) {
     try {
       const url = new URL(link, window.location.origin);
@@ -960,14 +892,12 @@ addCategoryButton.addEventListener("click", () => {
     link: link || "#",
   };
 
-  // 수정 모드
   if (editingCategoryIndex !== null) {
     categories[editingCategoryIndex] = newCategory;
 
     editingCategoryIndex = null;
     addCategoryButton.textContent = "+ 카테고리 추가";
   } else {
-    // 새 카테고리 추가
     categories.push(newCategory);
   }
 
@@ -977,6 +907,7 @@ addCategoryButton.addEventListener("click", () => {
   renderCategoryMenu();
   renderCategoryList();
 });
+
 
 // ===================================
 // 32. 카테고리 수정 및 삭제
@@ -992,7 +923,6 @@ categoryList.addEventListener("click", (event) => {
 
   if (!categories[index]) return;
 
-  // 카테고리 수정
   if (action === "edit") {
     categoryNameInput.value = categories[index].name;
     categoryLinkInput.value = categories[index].link;
@@ -1004,11 +934,9 @@ categoryList.addEventListener("click", (event) => {
     categoryNameInput.focus();
   }
 
-  // 카테고리 삭제
   if (action === "delete") {
     categories.splice(index, 1);
 
-    // 수정 중인 항목 삭제 시 수정 모드 해제
     if (editingCategoryIndex === index) {
       editingCategoryIndex = null;
 
@@ -1016,7 +944,10 @@ categoryList.addEventListener("click", (event) => {
       categoryLinkInput.value = "";
 
       addCategoryButton.textContent = "+ 카테고리 추가";
-    } else if (editingCategoryIndex !== null && editingCategoryIndex > index) {
+    } else if (
+      editingCategoryIndex !== null &&
+      editingCategoryIndex > index
+    ) {
       editingCategoryIndex--;
     }
 
@@ -1025,18 +956,17 @@ categoryList.addEventListener("click", (event) => {
   }
 });
 
+
 // ===================================
-// 33. 헤더 기본값 초기화
+// 33. 헤더 초기화
 // ===================================
 
 function resetHeader() {
-  // 업로드 이미지 해제
   if (uploadedLogoUrl) {
     URL.revokeObjectURL(uploadedLogoUrl);
     uploadedLogoUrl = null;
   }
 
-  // 로고 복원
   logoInput.value = "";
 
   previewLogoImage.removeAttribute("src");
@@ -1048,11 +978,9 @@ function resetHeader() {
 
   logoTextInput.value = "MOA.";
 
-  // 로고 크기 복원
   logoWidthInput.value = 120;
   logoWidthValue.textContent = "120px";
 
-  // 카테고리 복원
   categories = defaultCategories.map((category) => ({
     ...category,
   }));
@@ -1068,61 +996,36 @@ function resetHeader() {
   renderCategoryList();
 }
 
+
 // ===================================
-// 34. 헤더 초기 화면 출력
+// 34. 헤더 최초 출력
 // ===================================
 
 renderCategoryMenu();
 renderCategoryList();
+
 
 // ===================================
 // 35. 상품 진열 영역 편집
 // ===================================
 
 // 상품 영역 제목 및 설명
-const productSectionTitle = document.getElementById(
-  "productSectionTitle"
-);
+const productSectionTitle = document.getElementById("productSectionTitle");
+const productSectionDesc = document.getElementById("productSectionDesc");
 
-const productSectionDesc = document.getElementById(
-  "productSectionDesc"
-);
+// 상품명 스타일
+const productNameFontSize = document.getElementById("productNameFontSize");
+const productNameFontSizeValue = document.getElementById("productNameFontSizeValue");
+const productNameColor = document.getElementById("productNameColor");
 
-// 상품명 스타일 편집
-const productNameFontSize = document.getElementById(
-  "productNameFontSize"
-);
+// 상품 가격 스타일
+const productPriceFontSize = document.getElementById("productPriceFontSize");
+const productPriceFontSizeValue = document.getElementById("productPriceFontSizeValue");
+const productPriceColor = document.getElementById("productPriceColor");
 
-const productNameFontSizeValue = document.getElementById(
-  "productNameFontSizeValue"
-);
-
-const productNameColor = document.getElementById(
-  "productNameColor"
-);
-
-// 상품 가격 스타일 편집
-const productPriceFontSize = document.getElementById(
-  "productPriceFontSize"
-);
-
-const productPriceFontSizeValue = document.getElementById(
-  "productPriceFontSizeValue"
-);
-
-const productPriceColor = document.getElementById(
-  "productPriceColor"
-);
-
-// 상품 미리보기 요소
-const previewProductTitle = document.getElementById(
-  "previewProductTitle"
-);
-
-const previewProductDesc = document.getElementById(
-  "previewProductDesc"
-);
-
+// 상품 미리보기
+const previewProductTitle = document.getElementById("previewProductTitle");
+const previewProductDesc = document.getElementById("previewProductDesc");
 const productGrid = document.getElementById("productGrid");
 
 
@@ -1130,33 +1033,29 @@ const productGrid = document.getElementById("productGrid");
 // 36. 기본 상품 데이터
 // ===================================
 
-// 현재는 디자인 확인용 샘플 데이터
+// 디자인 확인용 샘플 데이터
 // 추후 카페24 상품진열 모듈 연결 시 교체 예정
 
 const defaultProducts = [
   {
     name: "데일리 셔츠",
     price: "39,000원",
-    image:
-      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600",
+    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600",
   },
   {
     name: "베이직 니트",
     price: "45,000원",
-    image:
-      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600",
+    image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600",
   },
   {
     name: "캐주얼 가방",
     price: "59,000원",
-    image:
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600",
+    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600",
   },
   {
     name: "시즌 스커트",
     price: "42,000원",
-    image:
-      "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600",
+    image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600",
   },
 ];
 
@@ -1166,13 +1065,11 @@ const defaultProducts = [
 // ===================================
 
 productSectionTitle.addEventListener("input", () => {
-  previewProductTitle.textContent =
-    productSectionTitle.value;
+  previewProductTitle.textContent = productSectionTitle.value;
 });
 
 productSectionDesc.addEventListener("input", () => {
-  previewProductDesc.textContent =
-    productSectionDesc.value;
+  previewProductDesc.textContent = productSectionDesc.value;
 });
 
 
@@ -1200,11 +1097,9 @@ function renderProducts() {
     };
 
     const name = document.createElement("h3");
-
     name.textContent = product.name;
 
     const price = document.createElement("p");
-
     price.textContent = product.price;
 
     card.append(image, name, price);
@@ -1275,43 +1170,23 @@ productPriceColor.addEventListener("input", () => {
 // ===================================
 
 function resetProductSection() {
-
-  // 제목 및 설명 초기화
   productSectionTitle.value = "BEST PRODUCT";
+  productSectionDesc.value = "이번 시즌 인기 상품을 만나보세요.";
 
-  productSectionDesc.value =
-    "이번 시즌 인기 상품을 만나보세요.";
+  previewProductTitle.textContent = productSectionTitle.value;
+  previewProductDesc.textContent = productSectionDesc.value;
 
-  previewProductTitle.textContent =
-    productSectionTitle.value;
-
-  previewProductDesc.textContent =
-    productSectionDesc.value;
-
-
-  // 상품명 스타일 초기화
   productNameFontSize.value = 14;
-
   productNameFontSizeValue.textContent = "14px";
-
   productNameColor.value = "#222222";
 
-
-  // 가격 스타일 초기화
   productPriceFontSize.value = 14;
-
   productPriceFontSizeValue.textContent = "14px";
-
   productPriceColor.value = "#222222";
 
-
-  // 미리보기 스타일 초기화
   productGrid.style.removeProperty("--product-name-size");
-
   productGrid.style.removeProperty("--product-name-color");
-
   productGrid.style.removeProperty("--product-price-size");
-
   productGrid.style.removeProperty("--product-price-color");
 }
 
@@ -1321,3 +1196,166 @@ function resetProductSection() {
 // ===================================
 
 renderProducts();
+
+
+// ===================================
+// 45. 푸터 영역 편집
+// ===================================
+
+const footerCompanyInput = document.getElementById("footerCompanyInput");
+const footerInfoInput = document.getElementById("footerInfoInput");
+const footerContactInput = document.getElementById("footerContactInput");
+const footerCopyrightInput = document.getElementById("footerCopyrightInput");
+
+const previewFooterCompany = document.getElementById("previewFooterCompany");
+const previewFooterInfo = document.getElementById("previewFooterInfo");
+const previewFooterContact = document.getElementById("previewFooterContact");
+const previewFooterCopyright = document.getElementById("previewFooterCopyright");
+
+
+// ===================================
+// 46. 푸터 회사명 변경
+// ===================================
+
+footerCompanyInput.addEventListener("input", () => {
+  previewFooterCompany.textContent = footerCompanyInput.value;
+});
+
+
+// ===================================
+// 47. 푸터 사업자 정보 변경
+// ===================================
+
+footerInfoInput.addEventListener("input", () => {
+  previewFooterInfo.textContent = footerInfoInput.value;
+});
+
+
+// ===================================
+// 48. 푸터 고객센터 연락처 변경
+// ===================================
+
+footerContactInput.addEventListener("input", () => {
+  previewFooterContact.textContent = footerContactInput.value;
+});
+
+
+// ===================================
+// 49. 푸터 저작권 문구 변경
+// ===================================
+
+footerCopyrightInput.addEventListener("input", () => {
+  previewFooterCopyright.textContent = footerCopyrightInput.value;
+});
+
+
+// ===================================
+// 50. 푸터 초기화
+// ===================================
+
+function resetFooter() {
+  footerCompanyInput.value = "MOA COMPANY";
+
+  footerInfoInput.value =
+    "대표자 홍길동 | 사업자등록번호 123-45-67890\n주소 서울특별시 강남구 테헤란로 00";
+
+  footerContactInput.value = "02-1234-5678";
+
+  footerCopyrightInput.value =
+    "Copyright © MOA COMPANY. All rights reserved.";
+
+  previewFooterCompany.textContent = footerCompanyInput.value;
+  previewFooterInfo.textContent = footerInfoInput.value;
+  previewFooterContact.textContent = footerContactInput.value;
+  previewFooterCopyright.textContent = footerCopyrightInput.value;
+}
+
+
+// ===================================
+// 51. 상품 및 푸터 초기화
+// ===================================
+
+function resetProductAndFooter() {
+  resetProductSection();
+  resetFooter();
+}
+
+
+// ===================================
+// 52. 전체 초기화
+// ===================================
+
+resetButton.addEventListener("click", () => {
+  const confirmed = confirm("모든 편집 내용을 초기화하시겠습니까?");
+
+  if (!confirmed) return;
+
+  // 제목 및 설명 초기화
+  titleInput.value = defaultData.title;
+  descInput.value = defaultData.desc;
+
+  previewTitle.textContent = defaultData.title;
+  previewDesc.textContent = defaultData.desc;
+
+  // 배너 이미지 초기화
+  if (uploadedImageUrl) {
+    URL.revokeObjectURL(uploadedImageUrl);
+    uploadedImageUrl = null;
+  }
+
+  bannerImage.src = defaultData.image;
+  imageInput.value = "";
+
+  // 버튼 링크 초기화
+  previewShopButton.setAttribute("href", defaultData.buttonLink);
+  previewShopButton.setAttribute("target", "_self");
+  previewShopButton.removeAttribute("rel");
+
+  buttonTextInput.value = "SHOP NOW";
+  buttonLinkInput.value = "";
+  buttonLinkTarget.value = "_self";
+
+  // 추가 요소 및 복제 요소 삭제
+  document
+    .querySelectorAll(
+      ".custom-text-element, .custom-button-element, [data-duplicated='true']"
+    )
+    .forEach((element) => {
+      element.remove();
+    });
+
+  // 기본 요소 스타일 초기화
+  defaultStyles.forEach((style, element) => {
+    if (style === null) {
+      element.removeAttribute("style");
+    } else {
+      element.setAttribute("style", style);
+    }
+  });
+
+  // 헤더 초기화
+  resetHeader();
+
+  // 상품 및 푸터 초기화
+  resetProductAndFooter();
+
+  // 선택 해제
+  selectElement(null);
+
+  // PC 화면 복원
+  shopPreview.classList.remove("mobile");
+
+  pcButton.classList.add("active");
+  mobileButton.classList.remove("active");
+
+  // 이미지 파일 입력 초기화
+  imageInput.value = "";
+});
+
+
+// ===================================
+// 53. 초기 편집 상태 설정
+// ===================================
+
+selectElement(null);
+
