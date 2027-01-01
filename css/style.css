@@ -404,3 +404,138 @@ button {
 #buttonEditorGroup .form-group:last-child {
   margin-bottom: 0;
 }
+
+/* ===================================
+   쇼핑몰 상단 헤더
+=================================== */
+
+.shop-header {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 80px;
+  padding: 0 5%;
+
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+/* 로고 영역 */
+
+.shop-logo {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  color: #222222;
+  font-size: 25px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.shop-logo img {
+  display: block;
+  width: 120px;
+  height: auto;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+.shop-logo img[hidden] {
+  display: none;
+}
+
+/* 카테고리 메뉴 */
+
+.category-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+
+  gap: 30px;
+}
+
+.category-menu a {
+  color: #222222;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.2s ease;
+}
+
+.category-menu a:hover {
+  color: #888888;
+}
+
+/* 카테고리 편집 목록 */
+
+.category-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.category-editor-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  padding: 10px;
+  border: 1px solid #eeeeee;
+  border-radius: 5px;
+  background: #fafafa;
+  font-size: 12px;
+}
+
+.category-editor-item span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.category-editor-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.category-editor-actions button {
+  padding: 5px 8px;
+  border: 1px solid #dddddd;
+  border-radius: 3px;
+  background: #ffffff;
+  font-size: 11px;
+}
+
+/* 모바일 미리보기 */
+
+.shop-preview.mobile .shop-header {
+  min-height: 65px;
+  padding: 0 15px;
+}
+
+.shop-preview.mobile .shop-logo {
+  font-size: 20px;
+}
+
+.shop-preview.mobile .shop-logo img {
+  max-width: 90px;
+}
+
+.shop-preview.mobile .category-menu {
+  gap: 10px;
+}
+
+.shop-preview.mobile .category-menu a {
+  font-size: 10px;
+}

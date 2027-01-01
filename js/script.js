@@ -688,6 +688,9 @@ buttonLinkTarget.value = "_self";
     }
   });
 
+  // 상단 헤더 초기화
+resetHeader();
+
   // 선택 해제
   selectElement(null);
 
@@ -713,3 +716,316 @@ buttonTextInput.addEventListener("input", () => {
 
   currentSelected.textContent = buttonTextInput.value;
 });
+
+// ===================================
+// 25. 상단 헤더 편집 기능
+// ===================================
+
+// 헤더 요소
+const logoInput = document.getElementById("logoInput");
+const logoWidthInput = document.getElementById("logoWidthInput");
+const logoWidthValue = document.getElementById("logoWidthValue");
+const logoTextInput = document.getElementById("logoTextInput");
+
+const previewLogoImage = document.getElementById("previewLogoImage");
+const previewLogoText = document.getElementById("previewLogoText");
+
+const categoryNameInput = document.getElementById("categoryNameInput");
+const categoryLinkInput = document.getElementById("categoryLinkInput");
+const addCategoryButton = document.getElementById("addCategoryButton");
+
+const categoryList = document.getElementById("categoryList");
+const previewCategoryMenu = document.getElementById(
+  "previewCategoryMenu"
+);
+
+// 기본 카테고리 데이터
+const defaultCategories = [
+  { name: "NEW", link: "#" },
+  { name: "BEST", link: "#" },
+  { name: "SHOP", link: "#" },
+  { name: "ABOUT", link: "#" }
+];
+
+// 현재 카테고리 데이터
+let categories = defaultCategories.map((category) => ({
+  ...category
+}));
+
+// 수정 중인 카테고리 번호
+let editingCategoryIndex = null;
+
+// 업로드한 로고 이미지 주소
+let uploadedLogoUrl = null;
+
+
+// ===================================
+// 26. 로고 텍스트 변경
+// ===================================
+
+logoTextInput.addEventListener("input", () => {
+  previewLogoText.textContent = logoTextInput.value;
+});
+
+
+// ===================================
+// 27. 로고 이미지 업로드
+// ===================================
+
+logoInput.addEventListener("change", (event) => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("이미지 파일만 업로드할 수 있습니다.");
+    logoInput.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("이미지 크기는 5MB 이하만 가능합니다.");
+    logoInput.value = "";
+    return;
+  }
+
+  // 기존 이미지 주소 해제
+  if (uploadedLogoUrl) {
+    URL.revokeObjectURL(uploadedLogoUrl);
+  }
+
+  uploadedLogoUrl = URL.createObjectURL(file);
+
+  previewLogoImage.src = uploadedLogoUrl;
+  previewLogoImage.hidden = false;
+
+  // 이미지가 있으면 텍스트 로고 숨김
+  previewLogoText.hidden = true;
+});
+
+
+// ===================================
+// 28. 로고 크기 조절
+// ===================================
+
+logoWidthInput.addEventListener("input", () => {
+  const width = Number(logoWidthInput.value);
+
+  previewLogoImage.style.width = `${width}px`;
+
+  logoWidthValue.textContent = `${width}px`;
+});
+
+
+// ===================================
+// 29. 카테고리 메뉴 미리보기
+// ===================================
+
+function renderCategoryMenu() {
+  previewCategoryMenu.innerHTML = "";
+
+  categories.forEach((category) => {
+    const link = document.createElement("a");
+
+    link.textContent = category.name;
+    link.href = category.link || "#";
+
+    previewCategoryMenu.appendChild(link);
+  });
+}
+
+
+// ===================================
+// 30. 카테고리 편집 목록 표시
+// ===================================
+
+function renderCategoryList() {
+  categoryList.innerHTML = "";
+
+  categories.forEach((category, index) => {
+    const item = document.createElement("div");
+
+    item.className = "category-editor-item";
+
+    const name = document.createElement("span");
+    name.textContent = category.name;
+
+    const actions = document.createElement("div");
+    actions.className = "category-editor-actions";
+
+    const editButton = document.createElement("button");
+
+    editButton.type = "button";
+    editButton.textContent = "수정";
+    editButton.dataset.action = "edit";
+    editButton.dataset.index = index;
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.type = "button";
+    deleteButton.textContent = "삭제";
+    deleteButton.dataset.action = "delete";
+    deleteButton.dataset.index = index;
+
+    actions.append(editButton, deleteButton);
+    item.append(name, actions);
+
+    categoryList.appendChild(item);
+  });
+}
+
+
+// ===================================
+// 31. 카테고리 추가 및 수정
+// ===================================
+
+addCategoryButton.addEventListener("click", () => {
+  const name = categoryNameInput.value.trim();
+  const link = categoryLinkInput.value.trim();
+
+  if (!name) {
+    alert("카테고리 이름을 입력해 주세요.");
+    categoryNameInput.focus();
+    return;
+  }
+
+  // 링크가 입력된 경우 URL 확인
+  if (link) {
+    try {
+      const url = new URL(link, window.location.origin);
+
+      if (!["http:", "https:"].includes(url.protocol)) {
+        alert("올바른 링크 주소를 입력해 주세요.");
+        return;
+      }
+    } catch {
+      alert("올바른 링크 주소를 입력해 주세요.");
+      return;
+    }
+  }
+
+  const newCategory = {
+    name,
+    link: link || "#"
+  };
+
+  // 수정 모드
+  if (editingCategoryIndex !== null) {
+    categories[editingCategoryIndex] = newCategory;
+
+    editingCategoryIndex = null;
+    addCategoryButton.textContent = "+ 카테고리 추가";
+  } else {
+    // 새 카테고리 추가
+    categories.push(newCategory);
+  }
+
+  categoryNameInput.value = "";
+  categoryLinkInput.value = "";
+
+  renderCategoryMenu();
+  renderCategoryList();
+});
+
+
+// ===================================
+// 32. 카테고리 수정 및 삭제
+// ===================================
+
+categoryList.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  const index = Number(button.dataset.index);
+  const action = button.dataset.action;
+
+  if (!categories[index]) return;
+
+  // 카테고리 수정
+  if (action === "edit") {
+    categoryNameInput.value = categories[index].name;
+    categoryLinkInput.value = categories[index].link;
+
+    editingCategoryIndex = index;
+
+    addCategoryButton.textContent = "카테고리 수정";
+
+    categoryNameInput.focus();
+  }
+
+  // 카테고리 삭제
+  if (action === "delete") {
+    categories.splice(index, 1);
+
+    // 수정 중인 항목 삭제 시 수정 모드 해제
+    if (editingCategoryIndex === index) {
+      editingCategoryIndex = null;
+
+      categoryNameInput.value = "";
+      categoryLinkInput.value = "";
+
+      addCategoryButton.textContent = "+ 카테고리 추가";
+    } else if (
+      editingCategoryIndex !== null &&
+      editingCategoryIndex > index
+    ) {
+      editingCategoryIndex--;
+    }
+
+    renderCategoryMenu();
+    renderCategoryList();
+  }
+});
+
+
+// ===================================
+// 33. 헤더 기본값 초기화
+// ===================================
+
+function resetHeader() {
+  // 업로드 이미지 해제
+  if (uploadedLogoUrl) {
+    URL.revokeObjectURL(uploadedLogoUrl);
+    uploadedLogoUrl = null;
+  }
+
+  // 로고 복원
+  logoInput.value = "";
+
+  previewLogoImage.removeAttribute("src");
+  previewLogoImage.hidden = true;
+  previewLogoImage.removeAttribute("style");
+
+  previewLogoText.hidden = false;
+  previewLogoText.textContent = "MOA.";
+
+  logoTextInput.value = "MOA.";
+
+  // 로고 크기 복원
+  logoWidthInput.value = 120;
+  logoWidthValue.textContent = "120px";
+
+  // 카테고리 복원
+  categories = defaultCategories.map((category) => ({
+    ...category
+  }));
+
+  categoryNameInput.value = "";
+  categoryLinkInput.value = "";
+
+  editingCategoryIndex = null;
+
+  addCategoryButton.textContent = "+ 카테고리 추가";
+
+  renderCategoryMenu();
+  renderCategoryList();
+}
+
+
+// ===================================
+// 34. 헤더 초기 화면 출력
+// ===================================
+
+renderCategoryMenu();
+renderCategoryList();
