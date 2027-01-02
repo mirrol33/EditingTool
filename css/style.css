@@ -737,3 +737,76 @@ button {
 .shop-preview.mobile .shop-footer {
   padding: 30px 15px 20px;
 }
+
+/* ===================================
+   편집 패널 아코디언
+=================================== */
+
+.edit-panel {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+}
+
+.editor-section {
+  padding: 0;
+}
+
+.accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid #e5e5e5;
+  background: transparent;
+  color: #222;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.accordion-trigger:hover,
+.editor-section.is-open .accordion-trigger {
+  color: #3182f6;
+}
+
+.accordion-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  color: #666;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.editor-section.is-open .accordion-icon {
+  border-color: #3182f6;
+  color: #3182f6;
+}
+
+.accordion-content {
+  padding: 15px 0 18px;
+}
+
+.accordion-content[hidden] {
+  display: none;
+}
+
+.accordion-content > h3 {
+  margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .edit-panel {
+    width: 280px;
+    min-width: 280px;
+  }
+}

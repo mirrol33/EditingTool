@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ko">
   <head>
@@ -6,10 +7,13 @@
     <title>카페24 쇼핑몰 디자인 편집툴</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
+
   <body>
     <div class="editor-container">
-      <!-- 왼쪽 편집 패널 -->
+
+      <!-- 왼쪽 디자인 편집 패널 -->
       <aside class="edit-panel">
+
         <h2>디자인 편집</h2>
 
         <div class="selected-info">
@@ -17,342 +21,541 @@
           <strong id="selectedElement">선택되지 않음</strong>
         </div>
 
-        <!-- 요소 추가 -->
-        <section class="editor-section element-tools">
-          <h3>요소 추가</h3>
-
-          <button type="button" id="addTextButton">+ 텍스트 추가</button>
-
-          <button type="button" id="addButtonElement">+ 버튼 추가</button>
-
-          <div class="element-actions">
-            <button type="button" id="duplicateElementButton">요소 복제</button>
-
-            <button type="button" id="deleteElementButton">요소 삭제</button>
-          </div>
-        </section>
-
-        <!-- 상단 헤더 편집 -->
-        <section class="editor-section">
-          <h3>상단 헤더 편집</h3>
-
-          <div class="form-group">
-            <label for="logoInput">로고 이미지</label>
-
-            <input
-              type="file"
-              id="logoInput"
-              accept="image/*"
-            />
-
-            <small>이미지는 최대 5MB까지 가능합니다.</small>
-
-            <!-- 로고 이미지 삭제 버튼 -->
-            <button
-              type="button"
-              id="removeLogoButton"
-              class="remove-logo-button"
-            >
-              로고 이미지 삭제
-            </button>
-          </div>
-
-          <div class="form-group">
-            <label for="logoWidthInput">로고 크기</label>
-            <input
-              type="range"
-              id="logoWidthInput"
-              min="60"
-              max="250"
-              value="120"
-            />
-            <span id="logoWidthValue">120px</span>
-          </div>
-
-          <div class="form-group">
-            <label for="logoTextInput">텍스트 로고</label>
-            <input
-              type="text"
-              id="logoTextInput"
-              value="MOA."
-              placeholder="쇼핑몰 로고명"
-            />
-          </div>
-
-          <hr />
-
-          <h3>카테고리 메뉴 관리</h3>
-
-          <div class="form-group">
-            <label for="categoryNameInput">메뉴 이름</label>
-            <input
-              type="text"
-              id="categoryNameInput"
-              placeholder="예: NEW"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="categoryLinkInput">메뉴 링크</label>
-            <input
-              type="text"
-              id="categoryLinkInput"
-              placeholder="예: /product/list.html?cate_no=24"
-            />
-          </div>
-
-          <button type="button" id="addCategoryButton">
-            + 카테고리 추가
+        <!-- 1. 요소 추가 -->
+        <section
+          class="editor-section element-tools"
+          data-editor-section="tools"
+        >
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+          >
+            <span>요소 추가</span>
+            <span class="accordion-icon">+</span>
           </button>
 
-          <div id="categoryList" class="category-editor-list"></div>
-        </section>
+          <div class="accordion-content" hidden>
 
-        <!-- 상품 진열 영역 편집 -->
-        <!-- 상품 진열 영역 편집 -->
-        <section class="editor-section">
-          <h3>상품 진열 영역 편집</h3>
+            <button type="button" id="addTextButton">
+              + 텍스트 추가
+            </button>
 
-          <div class="form-group">
-            <label for="productSectionTitle">상품 영역 제목</label>
-            <input
-              type="text"
-              id="productSectionTitle"
-              value="BEST PRODUCT"
-            />
-          </div>
+            <button type="button" id="addButtonElement">
+              + 버튼 추가
+            </button>
 
-          <div class="form-group">
-            <label for="productSectionDesc">상품 영역 설명</label>
-            <input
-              type="text"
-              id="productSectionDesc"
-              value="이번 시즌 인기 상품을 만나보세요."
-            />
-          </div>
+            <div class="element-actions">
+              <button type="button" id="duplicateElementButton">
+                요소 복제
+              </button>
 
-          <hr />
+              <button type="button" id="deleteElementButton">
+                요소 삭제
+              </button>
+            </div>
 
-          <h3>상품명 스타일</h3>
-
-          <div class="form-group">
-            <label for="productNameFontSize">상품명 글자 크기</label>
-            <input
-              type="range"
-              id="productNameFontSize"
-              min="10"
-              max="30"
-              value="14"
-            />
-            <span id="productNameFontSizeValue">14px</span>
-          </div>
-
-          <div class="form-group">
-            <label for="productNameColor">상품명 글자 색상</label>
-            <input
-              type="color"
-              id="productNameColor"
-              value="#222222"
-            />
-          </div>
-
-          <hr />
-
-          <h3>상품 가격 스타일</h3>
-
-          <div class="form-group">
-            <label for="productPriceFontSize">가격 글자 크기</label>
-            <input
-              type="range"
-              id="productPriceFontSize"
-              min="10"
-              max="30"
-              value="14"
-            />
-            <span id="productPriceFontSizeValue">14px</span>
-          </div>
-
-          <div class="form-group">
-            <label for="productPriceColor">가격 글자 색상</label>
-            <input
-              type="color"
-              id="productPriceColor"
-              value="#222222"
-            />
           </div>
         </section>
 
-        <!-- 푸터 영역 편집 -->
-        <section class="editor-section">
-          <h3>푸터 영역 편집</h3>
+        <!-- 2. 상단 헤더 편집 -->
+        <section
+          class="editor-section"
+          data-editor-section="header"
+        >
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+          >
+            <span>상단 헤더 편집</span>
+            <span class="accordion-icon">+</span>
+          </button>
 
-          <div class="form-group">
-            <label for="footerCompanyInput">회사명</label>
-            <input
-              type="text"
-              id="footerCompanyInput"
-              value="MOA COMPANY"
-            />
-          </div>
+          <div class="accordion-content" hidden>
 
-          <div class="form-group">
-            <label for="footerInfoInput">사업자 정보</label>
-            <textarea
-              id="footerInfoInput"
-            >대표자 홍길동 | 사업자등록번호 123-45-67890 주소 서울특별시 강남구 테헤란로 00</textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="footerContactInput">고객센터 연락처</label>
-            <input
-              type="text"
-              id="footerContactInput"
-              value="02-1234-5678"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="footerCopyrightInput">저작권 문구</label>
-            <input
-              type="text"
-              id="footerCopyrightInput"
-              value="Copyright © MOA COMPANY. All rights reserved."
-            />
-          </div>
-        </section>
-
-        <!-- 기본 콘텐츠 편집 -->
-        <section class="editor-section">
-          <h3>콘텐츠 편집</h3>
-
-          <div class="form-group">
-            <label for="titleInput">메인 제목</label>
-            <input
-              type="text"
-              id="titleInput"
-              value="새로운 시즌을 만나보세요"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="descInput">메인 설명</label>
-            <textarea id="descInput">일상에 특별함을 더하는 새로운 컬렉션</textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="imageInput">배너 이미지</label>
-            <input type="file" id="imageInput" accept="image/*" />
-            <small>이미지 파일은 최대 5MB까지 가능합니다.</small>
-          </div>
-        </section>
-
-        <!-- 스타일 편집 -->
-        <section class="editor-section property-editor" id="propertyEditor">
-          <h3>스타일 편집</h3>
-
-          <!-- 버튼 편집 -->
-          <div id="buttonEditorGroup" hidden>
-            <!-- 버튼 문구 -->
             <div class="form-group">
-              <label for="buttonTextInput">버튼 텍스트</label>
+              <label for="logoInput">로고 이미지</label>
+
+              <input
+                type="file"
+                id="logoInput"
+                accept="image/*"
+              />
+
+              <small>이미지는 최대 5MB까지 가능합니다.</small>
+
+              <button
+                type="button"
+                id="removeLogoButton"
+                class="remove-logo-button"
+              >
+                로고 이미지 삭제
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label for="logoWidthInput">로고 크기</label>
+
+              <input
+                type="range"
+                id="logoWidthInput"
+                min="60"
+                max="250"
+                value="120"
+              />
+
+              <span id="logoWidthValue">120px</span>
+            </div>
+
+            <div class="form-group">
+              <label for="logoTextInput">텍스트 로고</label>
+
               <input
                 type="text"
-                id="buttonTextInput"
-                placeholder="버튼 문구를 입력하세요"
-                value="SHOP NOW"
+                id="logoTextInput"
+                value="MOA."
+                placeholder="쇼핑몰 로고명"
               />
             </div>
 
-            <!-- 버튼 링크 -->
+            <hr />
+
+            <h3>카테고리 메뉴 관리</h3>
+
             <div class="form-group">
-            <label for="buttonLinkInput">버튼 링크 주소</label>
-            <input
-              type="url"
-              id="buttonLinkInput"
-              placeholder="https://example.com"
-            >
-          </div>
+              <label for="categoryNameInput">메뉴 이름</label>
 
-          <div class="form-group">
-            <label for="buttonLinkTarget">링크 열기 방식</label>
-            <select id="buttonLinkTarget">
-              <option value="_self">현재 창에서 열기</option>
-              <option value="_blank">새 창에서 열기</option>
-            </select>
-          </div>
+              <input
+                type="text"
+                id="categoryNameInput"
+                placeholder="예: NEW"
+              />
+            </div>
 
-          <div class="form-group">
-            <label for="fontSizeInput">글자 크기</label>
-            <input
-              type="range"
-              id="fontSizeInput"
-              min="12"
-              max="80"
-              value="42"
-            />
-            <span id="fontSizeValue">42px</span>
-          </div>
+            <div class="form-group">
+              <label for="categoryLinkInput">메뉴 링크</label>
 
-          <div class="form-group">
-            <label for="fontColorInput">글자 색상</label>
-            <input type="color" id="fontColorInput" value="#ffffff" />
-          </div>
+              <input
+                type="text"
+                id="categoryLinkInput"
+                placeholder="/product/list.html?cate_no=24"
+              />
+            </div>
 
-          <div class="form-group">
-            <label for="fontWeightInput">글자 굵기</label>
-            <select id="fontWeightInput">
-              <option value="400">일반</option>
-              <option value="500">중간</option>
-              <option value="700" selected>굵게</option>
-              <option value="900">매우 굵게</option>
-            </select>
-          </div>
+            <button type="button" id="addCategoryButton">
+              + 카테고리 추가
+            </button>
 
-          <div class="form-group">
-            <label for="backgroundColorInput">배경색</label>
-            <input type="color" id="backgroundColorInput" value="#ffffff" />
-          </div>
+            <div
+              id="categoryList"
+              class="category-editor-list"
+            ></div>
 
-          <div class="form-group">
-            <label for="backgroundOpacityInput">배경 투명도</label>
-            <input
-              type="range"
-              id="backgroundOpacityInput"
-              min="0"
-              max="100"
-              value="0"
-            />
-            <span id="backgroundOpacityValue">0%</span>
           </div>
-
-          <button type="button" id="styleResetButton">스타일 초기화</button>
         </section>
 
-        <button type="button" id="resetButton" class="reset-button">
+        <!-- 3. 상품 진열 영역 편집 -->
+        <section
+          class="editor-section"
+          data-editor-section="products"
+        >
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+          >
+            <span>상품 진열 영역 편집</span>
+            <span class="accordion-icon">+</span>
+          </button>
+
+          <div class="accordion-content" hidden>
+
+            <div class="form-group">
+              <label for="productSectionTitle">
+                상품 영역 제목
+              </label>
+
+              <input
+                type="text"
+                id="productSectionTitle"
+                value="BEST PRODUCT"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productSectionDesc">
+                상품 영역 설명
+              </label>
+
+              <input
+                type="text"
+                id="productSectionDesc"
+                value="이번 시즌 인기 상품을 만나보세요."
+              />
+            </div>
+
+            <hr />
+
+            <h3>상품명 스타일</h3>
+
+            <div class="form-group">
+              <label for="productNameFontSize">
+                상품명 글자 크기
+              </label>
+
+              <input
+                type="range"
+                id="productNameFontSize"
+                min="10"
+                max="30"
+                value="14"
+              />
+
+              <span id="productNameFontSizeValue">14px</span>
+            </div>
+
+            <div class="form-group">
+              <label for="productNameColor">
+                상품명 글자 색상
+              </label>
+
+              <input
+                type="color"
+                id="productNameColor"
+                value="#222222"
+              />
+            </div>
+
+            <hr />
+
+            <h3>상품 가격 스타일</h3>
+
+            <div class="form-group">
+              <label for="productPriceFontSize">
+                가격 글자 크기
+              </label>
+
+              <input
+                type="range"
+                id="productPriceFontSize"
+                min="10"
+                max="30"
+                value="14"
+              />
+
+              <span id="productPriceFontSizeValue">14px</span>
+            </div>
+
+            <div class="form-group">
+              <label for="productPriceColor">
+                가격 글자 색상
+              </label>
+
+              <input
+                type="color"
+                id="productPriceColor"
+                value="#222222"
+              />
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 4. 푸터 영역 편집 -->
+        <section
+          class="editor-section"
+          data-editor-section="footer"
+        >
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+          >
+            <span>푸터 영역 편집</span>
+            <span class="accordion-icon">+</span>
+          </button>
+
+          <div class="accordion-content" hidden>
+
+            <div class="form-group">
+              <label for="footerCompanyInput">회사명</label>
+
+              <input
+                type="text"
+                id="footerCompanyInput"
+                value="MOA COMPANY"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="footerInfoInput">사업자 정보</label>
+
+              <textarea id="footerInfoInput">대표자 홍길동 | 사업자등록번호 123-45-67890 주소 서울특별시 강남구 테헤란로 00</textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="footerContactInput">
+                고객센터 연락처
+              </label>
+
+              <input
+                type="text"
+                id="footerContactInput"
+                value="02-1234-5678"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="footerCopyrightInput">
+                저작권 문구
+              </label>
+
+              <input
+                type="text"
+                id="footerCopyrightInput"
+                value="Copyright © MOA COMPANY. All rights reserved."
+              />
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 5. 콘텐츠 편집 -->
+        <section
+          class="editor-section"
+          data-editor-section="content"
+        >
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+          >
+            <span>콘텐츠 편집</span>
+            <span class="accordion-icon">+</span>
+          </button>
+
+          <div class="accordion-content" hidden>
+
+            <div class="form-group">
+              <label for="titleInput">메인 제목</label>
+
+              <input
+                type="text"
+                id="titleInput"
+                value="새로운 시즌을 만나보세요"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="descInput">메인 설명</label>
+
+              <textarea id="descInput">일상에 특별함을 더하는 새로운 컬렉션</textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="imageInput">배너 이미지</label>
+
+              <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+              />
+
+              <small>
+                이미지 파일은 최대 5MB까지 가능합니다.
+              </small>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 6. 스타일 편집 -->
+        <section
+          class="editor-section property-editor"
+          id="propertyEditor"
+          data-editor-section="style"
+        >
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+          >
+            <span>스타일 편집</span>
+            <span class="accordion-icon">+</span>
+          </button>
+
+          <div class="accordion-content" hidden>
+
+            <!-- 버튼 편집 -->
+            <div id="buttonEditorGroup" hidden>
+
+              <div class="form-group">
+                <label for="buttonTextInput">
+                  버튼 텍스트
+                </label>
+
+                <input
+                  type="text"
+                  id="buttonTextInput"
+                  placeholder="버튼 문구를 입력하세요"
+                  value="SHOP NOW"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="buttonLinkInput">
+                  버튼 링크 주소
+                </label>
+
+                <input
+                  type="url"
+                  id="buttonLinkInput"
+                  placeholder="https://example.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="buttonLinkTarget">
+                  링크 열기 방식
+                </label>
+
+                <select id="buttonLinkTarget">
+                  <option value="_self">
+                    현재 창에서 열기
+                  </option>
+
+                  <option value="_blank">
+                    새 창에서 열기
+                  </option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label for="fontSizeInput">글자 크기</label>
+
+              <input
+                type="range"
+                id="fontSizeInput"
+                min="12"
+                max="80"
+                value="42"
+              />
+
+              <span id="fontSizeValue">42px</span>
+            </div>
+
+            <div class="form-group">
+              <label for="fontColorInput">글자 색상</label>
+
+              <input
+                type="color"
+                id="fontColorInput"
+                value="#ffffff"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="fontWeightInput">글자 굵기</label>
+
+              <select id="fontWeightInput">
+                <option value="400">일반</option>
+                <option value="500">중간</option>
+                <option value="700" selected>굵게</option>
+                <option value="900">매우 굵게</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="backgroundColorInput">배경색</label>
+
+              <input
+                type="color"
+                id="backgroundColorInput"
+                value="#ffffff"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="backgroundOpacityInput">
+                배경 투명도
+              </label>
+
+              <input
+                type="range"
+                id="backgroundOpacityInput"
+                min="0"
+                max="100"
+                value="0"
+              />
+
+              <span id="backgroundOpacityValue">0%</span>
+            </div>
+
+            <button
+              type="button"
+              id="styleResetButton"
+            >
+              스타일 초기화
+            </button>
+
+          </div>
+        </section>
+
+        <!-- 전체 초기화 -->
+        <button
+          type="button"
+          id="resetButton"
+          class="reset-button"
+        >
           전체 초기화
         </button>
+
       </aside>
 
       <!-- 오른쪽 미리보기 영역 -->
       <main class="preview-panel">
+
         <header class="preview-header">
           <h2>쇼핑몰 미리보기</h2>
 
           <div class="device-buttons">
-            <button type="button" id="pcButton" class="active">PC</button>
+            <button
+              type="button"
+              id="pcButton"
+              class="active"
+            >
+              PC
+            </button>
 
-            <button type="button" id="mobileButton">MOBILE</button>
+            <button
+              type="button"
+              id="mobileButton"
+            >
+              MOBILE
+            </button>
           </div>
         </header>
 
         <!-- 쇼핑몰 미리보기 -->
         <div class="preview-area">
+
           <div class="shop-preview" id="shopPreview">
+
             <!-- 쇼핑몰 상단 헤더 -->
-            <header class="shop-header" id="shopHeader">
+            <header
+              class="shop-header"
+              id="shopHeader"
+            >
 
               <!-- 왼쪽 로고 -->
-              <a href="#" class="shop-logo" id="shopLogo">
+              <a
+                href="#"
+                class="shop-logo"
+                id="shopLogo"
+              >
                 <img
                   src=""
                   alt="쇼핑몰 로고"
@@ -364,12 +567,18 @@
               </a>
 
               <!-- 오른쪽 카테고리 메뉴 -->
-              <nav class="category-menu" id="previewCategoryMenu"
-                aria-label="쇼핑몰 카테고리">
+              <nav
+                class="category-menu"
+                id="previewCategoryMenu"
+                aria-label="쇼핑몰 카테고리"
+              >
               </nav>
 
             </header>
+
+            <!-- 메인 배너 -->
             <section class="main-banner">
+
               <img
                 src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600"
                 alt="메인 배너"
@@ -380,6 +589,7 @@
               />
 
               <div class="banner-text">
+
                 <h2
                   id="previewTitle"
                   class="editable-element"
@@ -407,51 +617,80 @@
                 >
                   SHOP NOW
                 </a>
+
               </div>
             </section>
+
             <!-- 상품 진열 영역 -->
-            <section class="product-section" id="productSection">
+            <section
+              class="product-section"
+              id="productSection"
+            >
 
               <div class="product-section-header">
-                <h2 id="previewProductTitle">BEST PRODUCT</h2>
+
+                <h2 id="previewProductTitle">
+                  BEST PRODUCT
+                </h2>
 
                 <p id="previewProductDesc">
                   이번 시즌 인기 상품을 만나보세요.
                 </p>
+
               </div>
 
-              <div class="product-grid" id="productGrid">
+              <div
+                class="product-grid"
+                id="productGrid"
+              >
               </div>
 
             </section>
 
             <!-- 쇼핑몰 푸터 -->
-            <footer class="shop-footer" id="shopFooter">
+            <footer
+              class="shop-footer"
+              id="shopFooter"
+            >
 
               <div class="footer-company">
-                <h3 id="previewFooterCompany">MOA COMPANY</h3>
 
-                <p id="previewFooterInfo">
-                  대표자 홍길동 | 사업자등록번호 123-45-67890
-                  주소 서울특별시 강남구 테헤란로 00
-                </p>
+                <h3 id="previewFooterCompany">
+                  MOA COMPANY
+                </h3>
+
+                <p id="previewFooterInfo">대표자 홍길동 | 사업자등록번호 123-45-67890
+주소 서울특별시 강남구 테헤란로 00</p>
+
               </div>
 
               <div class="footer-contact">
+
                 <strong>고객센터</strong>
-                <p id="previewFooterContact">02-1234-5678</p>
+
+                <p id="previewFooterContact">
+                  02-1234-5678
+                </p>
+
               </div>
 
-              <div class="footer-copyright" id="previewFooterCopyright">
+              <div
+                class="footer-copyright"
+                id="previewFooterCopyright"
+              >
                 Copyright © MOA COMPANY. All rights reserved.
               </div>
 
             </footer>
+
           </div>
         </div>
+
       </main>
     </div>
 
+    <!-- JavaScript -->
     <script src="js/script.js"></script>
+
   </body>
 </html>

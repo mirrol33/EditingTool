@@ -1352,6 +1352,82 @@ resetButton.addEventListener("click", () => {
   imageInput.value = "";
 });
 
+// ===================================
+// 아코디언 편집 패널
+// ===================================
+
+const editorSections = [
+  ...document.querySelectorAll("[data-editor-section]")
+];
+
+// 섹션 열기 및 닫기
+function openEditorSection(sectionKey) {
+  editorSections.forEach((section) => {
+    const isOpen =
+      section.dataset.editorSection === sectionKey;
+
+    section.classList.toggle("is-open", isOpen);
+
+    const trigger = section.querySelector(".accordion-trigger");
+    const content = section.querySelector(".accordion-content");
+    const icon = section.querySelector(".accordion-icon");
+
+    trigger.setAttribute("aria-expanded", String(isOpen));
+    content.hidden = !isOpen;
+    icon.textContent = isOpen ? "−" : "+";
+  });
+
+  if (!sectionKey) return;
+
+  const activeSection = editorSections.find(
+    (section) => section.dataset.editorSection === sectionKey
+  );
+
+  if (activeSection) {
+    activeSection.scrollIntoView({
+      block: "nearest",
+      behavior: "smooth",
+    });
+  }
+}
+
+// 섹션 제목 클릭
+editorSections.forEach((section) => {
+  const trigger = section.querySelector(".accordion-trigger");
+
+  trigger.addEventListener("click", () => {
+    const isOpen = section.classList.contains("is-open");
+
+    openEditorSection(
+      isOpen ? null : section.dataset.editorSection
+    );
+  });
+});
+
+// 미리보기 영역 클릭 시 해당 편집 메뉴 열기
+shopPreview.addEventListener("click", (event) => {
+  const target = event.target;
+
+  if (target.closest("#shopHeader")) {
+    openEditorSection("header");
+    return;
+  }
+
+  if (target.closest("#productSection")) {
+    openEditorSection("products");
+    return;
+  }
+
+  if (target.closest("#shopFooter")) {
+    openEditorSection("footer");
+    return;
+  }
+
+  if (target.closest(".main-banner")) {
+    openEditorSection("content");
+  }
+});
+
 
 // ===================================
 // 53. 초기 편집 상태 설정
